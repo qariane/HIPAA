@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA Mastery Training — Healthcare Data Governance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --surface: #1e2d45;
+    --surface2: #243352;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --border: rgba(0,212,255,0.15);
+    --border2: rgba(255,255,255,0.08);
+    --glow: 0 0 20px rgba(0,212,255,0.15);
+    --glow2: 0 0 30px rgba(124,58,237,0.2);
+    --radius: 12px;
+    --radius2: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* LAYOUT */
+  .app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 280px;
+    min-width: 280px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border2);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--text); }
+  .logo-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+
+  /* PROGRESS */
+  .progress-section { padding: 16px 20px; border-bottom: 1px solid var(--border2); }
+  .progress-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 4px; background: var(--surface); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.5s ease; }
+  .progress-stats { display: flex; gap: 12px; margin-top: 10px; }
+  .stat-pill { flex: 1; text-align: center; background: var(--bg3); border-radius: var(--radius2); padding: 6px 4px; }
+  .stat-pill .num { font-size: 16px; font-weight: 600; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .stat-pill .lbl { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* NAV */
+  .nav-section { padding: 12px 12px; flex: 1; }
+  .nav-group-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 8px 4px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    position: relative;
+  }
+
+  .nav-item:hover { background: var(--surface); }
+  .nav-item.active { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.2); }
+  .nav-item.active .nav-label { color: var(--accent); }
+
+  .nav-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .nav-label { font-size: 13px; color: var(--text2); flex: 1; }
+  .nav-badge { font-size: 10px; font-family: 'JetBrains Mono', monospace; padding: 2px 6px; border-radius: 10px; }
+  .badge-done { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .badge-lock { background: var(--surface); color: var(--text3); }
+  .badge-new { background: rgba(0,212,255,0.15); color: var(--accent); }
+
+  /* MAIN */
+  .main { flex: 1; display: flex; flex-direction: column; }
+
+  /* TOP BAR */
+  .topbar {
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,15,30,0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .topbar-title { font-family: 'DM Serif Display', serif; font-size: 20px; }
+  .topbar-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .topbar-actions { display: flex; gap: 10px; }
+  .btn { padding: 7px 16px; border-radius: var(--radius2); border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.15s; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #000; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* CONTENT */
+  .content { flex: 1; padding: 32px; max-width: 900px; width: 100%; }
+
+  /* SCREENS */
+  .screen { display: none; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HERO / WELCOME */
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .hero-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .hero-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-2px); }
+  .hero-card:hover::before { opacity: 1; }
+  .hero-card .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .hero-card .card-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .hero-card .card-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+  .hero-card .card-count { font-size: 11px; color: var(--accent); margin-top: 8px; font-family: 'JetBrains Mono', monospace; }
+
+  /* MODULE HEADER */
+  .module-header { margin-bottom: 28px; }
+  .module-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2); padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .module-title { font-family: 'DM Serif Display', serif; font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+  .module-desc { font-size: 14px; color: var(--text2); line-height: 1.6; max-width: 640px; }
+
+  /* LESSON CARDS */
+  .lesson-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lesson-card:hover { border-color: rgba(0,212,255,0.3); background: var(--bg3); }
+  .lesson-card .lesson-num { font-size: 11px; color: var(--text3); font-family: 'JetBrains Mono', monospace; margin-bottom: 6px; }
+  .lesson-card .lesson-title { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .lesson-card .lesson-meta { font-size: 12px; color: var(--text3); display: flex; gap: 16px; }
+  .lesson-card .lesson-status { margin-left: auto; }
+
+  /* CONTENT BLOCKS */
+  .content-block {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .content-block h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: var(--text); }
+
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-item {
+    background: var(--bg3);
+    border-radius: var(--radius2);
+    padding: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  .info-item.green { border-left-color: var(--accent3); }
+  .info-item.amber { border-left-color: var(--accent4); }
+  .info-item.red { border-left-color: var(--accent5); }
+  .info-item.purple { border-left-color: var(--accent2); }
+  .info-item .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .info-item .value { font-size: 14px; color: var(--text); line-height: 1.5; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-question { font-size: 17px; font-weight: 500; margin-bottom: 20px; line-height: 1.5; }
+  .quiz-progress { font-size: 12px; color: var(--text3); margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+
+  .quiz-option {
+    padding: 14px 18px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius2);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .quiz-option:hover { border-color: rgba(0,212,255,0.3); color: var(--text); background: var(--bg3); }
+  .quiz-option.correct { border-color: var(--accent3); background: rgba(16,185,129,0.08); color: var(--accent3); }
+  .quiz-option.wrong { border-color: var(--accent5); background: rgba(239,68,68,0.08); color: var(--accent5); }
+  .quiz-option.disabled { pointer-events: none; }
+
+  .option-letter {
+    width: 26px; height: 26px;
+    border-radius: 6px;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .quiz-feedback {
+    padding: 14px 18px;
+    border-radius: var(--radius2);
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: #6ee7b7; }
+  .quiz-feedback.wrong { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; }
+
+  /* SCENARIO CARDS */
+  .scenario-box {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .scenario-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent4); margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  .scenario-text { font-size: 14px; line-height: 1.6; color: var(--text2); }
+
+  .scenario-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .scenario-btn {
+    padding: 12px;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius2);
+    background: var(--surface);
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .scenario-btn:hover { border-color: var(--accent); color: var(--text); }
+  .scenario-btn.correct-pick { border-color: var(--accent3); color: var(--accent3); background: rgba(16,185,129,0.08); }
+  .scenario-btn.wrong-pick { border-color: var(--accent5); color: var(--accent5); background: rgba(239,68,68,0.08); }
+
+  /* TABLE */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th { text-align: left; padding: 10px 14px; background: var(--surface); color: var(--text2); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; }
+  .data-table td { padding: 11px 14px; border-bottom: 1px solid var(--border2); color: var(--text2); vertical-align: top; line-height: 1.4; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg3); }
+
+  /* BADGE */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .badge-cyan { background: rgba(0,212,255,0.12); color: var(--accent); }
+  .badge-green { background: rgba(16,185,129,0.12); color: var(--accent3); }
+  .badge-amber { background: rgba(245,158,11,0.12); color: var(--accent4); }
+  .badge-red { background: rgba(239,68,68,0.12); color: var(--accent5); }
+  .badge-purple { background: rgba(124,58,237,0.12); color: #a78bfa; }
+
+  /* ACCORDION */
+  .accordion-item { border: 1px solid var(--border2); border-radius: var(--radius2); margin-bottom: 8px; overflow: hidden; }
+  .accordion-header { padding: 14px 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; background: var(--bg2); transition: background 0.15s; }
+  .accordion-header:hover { background: var(--bg3); }
+  .accordion-header .arrow { transition: transform 0.2s; font-size: 12px; color: var(--text3); }
+  .accordion-item.open .arrow { transform: rotate(180deg); }
+  .accordion-body { padding: 16px 18px; background: var(--bg3); font-size: 13px; color: var(--text2); line-height: 1.7; display: none; }
+  .accordion-item.open .accordion-body { display: block; }
+
+  /* GLOSSARY */
+  .glossary-search { width: 100%; padding: 10px 16px; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius2); color: var(--text); font-size: 14px; font-family: 'DM Sans', sans-serif; margin-bottom: 20px; outline: none; transition: border-color 0.15s; }
+  .glossary-search:focus { border-color: var(--accent); }
+  .glossary-search::placeholder { color: var(--text3); }
+
+  .glossary-grid { columns: 2; gap: 16px; }
+  .glossary-entry { break-inside: avoid; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius2); padding: 14px; margin-bottom: 12px; }
+  .glossary-term { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+  .glossary-def { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .glossary-tag { display: inline-block; margin-top: 6px; font-size: 10px; padding: 1px 6px; border-radius: 10px; background: var(--surface); color: var(--text3); }
+
+  /* CERTIFICATE */
+  .cert-box {
+    background: linear-gradient(135deg, #0d1b2e, #1a2a42);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,212,255,0.1);
+  }
+  .cert-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(0,212,255,0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(124,58,237,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .cert-seal { font-size: 56px; margin-bottom: 16px; }
+  .cert-title { font-family: 'DM Serif Display', serif; font-size: 36px; background: linear-gradient(90deg, var(--accent), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .cert-sub { color: var(--text3); font-size: 14px; margin-bottom: 24px; }
+  .cert-name { font-size: 22px; color: var(--text); font-weight: 300; border-bottom: 1px solid var(--accent); padding-bottom: 12px; margin-bottom: 20px; }
+  .cert-modules { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  .cert-module-item { font-size: 12px; color: var(--accent3); }
+
+  /* SCORE DISPLAY */
+  .score-ring { width: 120px; height: 120px; margin: 0 auto 20px; position: relative; }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .score-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border2); }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-dot { position: absolute; left: -20px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .timeline-year { font-size: 11px; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; }
+  .timeline-event { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+  .timeline-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+  /* AI MODULE SPECIAL */
+  .ai-feature {
+    background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(0,212,255,0.05));
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .ai-feature .ai-label { font-size: 11px; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; }
+  .ai-feature h4 { font-size: 15px; margin-bottom: 8px; }
+  .ai-feature p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* RISK METER */
+  .risk-meter { display: flex; gap: 4px; margin: 12px 0; }
+  .risk-bar { height: 8px; flex: 1; border-radius: 2px; }
+  .risk-bar.low { background: var(--accent3); }
+  .risk-bar.med { background: var(--accent4); }
+  .risk-bar.high { background: var(--accent5); }
+  .risk-bar.off { background: var(--surface); }
+
+  /* NAVIGATION BUTTONS */
+  .nav-buttons { display: flex; gap: 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border2); }
+  .nav-buttons .spacer { flex: 1; }
+
+  /* NOTICE BOX */
+  .notice { padding: 12px 16px; border-radius: var(--radius2); font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+  .notice-info { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2); color: #7dd3fc; }
+  .notice-warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); color: #fbbf24; }
+  .notice-danger { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); color: #f87171; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sidebar { width: 220px; min-width: 220px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; }
+    .scenario-choices { grid-template-columns: 1fr; }
+    .glossary-grid { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">H+</div>
+        <div>
+          <div class="logo-text">HIPAA Pro</div>
+          <div class="logo-sub">Training Platform</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-label">
+        <span>Overall Progress</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-stats">
+        <div class="stat-pill"><div class="num" id="stat-complete">0</div><div class="lbl">Done</div></div>
+        <div class="stat-pill"><div class="num" id="stat-score">0</div><div class="lbl">Score</div></div>
+        <div class="stat-pill"><div class="num">8</div><div class="lbl">Modules</div></div>
+      </div>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-group-label">Core Training</div>
+
+      <div class="nav-item active" onclick="goto('home')">
+        <div class="nav-icon" style="background:rgba(0,212,255,0.12)">🏠</div>
+        <div class="nav-label">Dashboard</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m1')">
+        <div class="nav-icon" style="background:rgba(0,212,255,0.1)">📜</div>
+        <div class="nav-label">HIPAA Foundations</div>
+        <div class="nav-badge badge-new">M1</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m2')">
+        <div class="nav-icon" style="background:rgba(124,58,237,0.1)">🔒</div>
+        <div class="nav-label">Privacy Rule</div>
+        <div class="nav-badge badge-new">M2</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m3')">
+        <div class="nav-icon" style="background:rgba(16,185,129,0.1)">🛡️</div>
+        <div class="nav-label">Security Rule</div>
+        <div class="nav-badge badge-new">M3</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m4')">
+        <div class="nav-icon" style="background:rgba(245,158,11,0.1)">🔔</div>
+        <div class="nav-label">Breach Notification</div>
+        <div class="nav-badge badge-new">M4</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m5')">
+        <div class="nav-icon" style="background:rgba(239,68,68,0.1)">⚖️</div>
+        <div class="nav-label">Enforcement & Penalties</div>
+        <div class="nav-badge badge-new">M5</div>
+      </div>
+
+      <div class="nav-group-label">Advanced</div>
+
+      <div class="nav-item" onclick="goto('m6')">
+        <div class="nav-icon" style="background:rgba(124,58,237,0.15)">🤖</div>
+        <div class="nav-label">AI & HIPAA</div>
+        <div class="nav-badge badge-new">M6</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('m7')">
+        <div class="nav-icon" style="background:rgba(0,212,255,0.1)">🎯</div>
+        <div class="nav-label">Scenarios & Simulations</div>
+        <div class="nav-badge badge-new">M7</div>
+      </div>
+
+      <div class="nav-item" onclick="goto('glossary')">
+        <div class="nav-icon" style="background:rgba(16,185,129,0.1)">📖</div>
+        <div class="nav-label">Glossary</div>
+        <div class="nav-badge badge-new">G</div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Welcome to HIPAA Pro Training</div>
+        <div class="topbar-meta" id="topbar-meta">Healthcare Data Governance & Compliance Certification</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" onclick="goto('glossary')">📖 Glossary</button>
+        <button class="btn btn-primary" onclick="nextModule()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+
+      <!-- ===== HOME ===== -->
+      <div class="screen active" id="screen-home">
+        <div class="module-header">
+          <div class="module-tag">⚕️ Healthcare Data Governance</div>
+          <div class="module-title">HIPAA Mastery<br>Training Program</div>
+          <div class="module-desc">A comprehensive simulation-based training covering all HIPAA regulations, the Security Rule, Privacy Rule, Breach Notification, AI compliance, and real-world scenarios. Designed for data governance and compliance professionals.</div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-card" onclick="goto('m1')">
+            <div class="card-icon">📜</div>
+            <div class="card-title">HIPAA Foundations</div>
+            <div class="card-desc">History, structure, and key definitions. Who is covered, what is PHI, and the basic framework.</div>
+            <div class="card-count">6 lessons · 12 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m2')">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">Privacy Rule</div>
+            <div class="card-desc">Permitted uses, patient rights, minimum necessary standard, and Notice of Privacy Practices.</div>
+            <div class="card-count">7 lessons · 15 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m3')">
+            <div class="card-icon">🛡️</div>
+            <div class="card-title">Security Rule</div>
+            <div class="card-desc">Administrative, physical, and technical safeguards. Risk analysis and ePHI protection.</div>
+            <div class="card-count">8 lessons · 14 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m4')">
+            <div class="card-icon">🔔</div>
+            <div class="card-title">Breach Notification</div>
+            <div class="card-desc">What constitutes a breach, the 4-factor risk assessment, and mandatory notification timelines.</div>
+            <div class="card-count">5 lessons · 10 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m5')">
+            <div class="card-icon">⚖️</div>
+            <div class="card-title">Enforcement & Penalties</div>
+            <div class="card-desc">OCR enforcement, civil and criminal penalties, corrective action plans, and audit preparation.</div>
+            <div class="card-count">4 lessons · 8 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m6')" style="border-color:rgba(124,58,237,0.3)">
+            <div class="card-icon">🤖</div>
+            <div class="card-title">AI & HIPAA</div>
+            <div class="card-desc">How AI tools interact with HIPAA. BAAs for AI vendors, de-identification, generative AI risks.</div>
+            <div class="card-count">6 lessons · 10 quiz questions</div>
+          </div>
+          <div class="hero-card" onclick="goto('m7')">
+            <div class="card-icon">🎯</div>
+            <div class="card-title">Real-World Scenarios</div>
+            <div class="card-desc">Interactive case simulations. Make decisions and see the compliance consequences.</div>
+            <div class="card-count">8 scenarios · 25 decision points</div>
+          </div>
+          <div class="hero-card" onclick="goto('glossary')">
+            <div class="card-icon">📖</div>
+            <div class="card-title">Glossary</div>
+            <div class="card-desc">Complete searchable glossary of all HIPAA terms, acronyms, and regulatory definitions.</div>
+            <div class="card-count">80+ terms defined</div>
+          </div>
+        </div>
+
+        <div class="notice notice-info">
+          💡 <strong>Tip:</strong> Work through modules in order for the best learning experience. Each module builds on the previous one. Quiz scores are tracked and contribute to your certification score.
+        </div>
+      </div>
+
+      <!-- ===== MODULE 1: FOUNDATIONS ===== -->
+      <div class="screen" id="screen-m1">
+        <div class="module-header">
+          <div class="module-tag">📜 Module 1 · Foundations</div>
+          <div class="module-title">HIPAA Foundations</div>
+          <div class="module-desc">Understanding the origin, structure, and core concepts of HIPAA — the bedrock of US healthcare data privacy and security law.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>What is HIPAA?</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:16px;">The <strong>Health Insurance Portability and Accountability Act (HIPAA)</strong> was enacted by the U.S. Congress in 1996. It establishes national standards for protecting sensitive patient health information from being disclosed without patient consent or knowledge.</p>
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1996</div><div class="timeline-event">HIPAA Enacted</div><div class="timeline-desc">Signed into law by President Clinton. Original focus was insurance portability.</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2000</div><div class="timeline-event">Privacy Rule Published</div><div class="timeline-desc">45 CFR Parts 160 and 164 — national privacy standards for PHI.</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2003</div><div class="timeline-event">Security Rule Published</div><div class="timeline-desc">Established safeguards for electronic PHI (ePHI).</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2009</div><div class="timeline-event">HITECH Act</div><div class="timeline-desc">Strengthened HIPAA, added breach notification requirements, increased penalties.</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2013</div><div class="timeline-event">Omnibus Rule</div><div class="timeline-desc">Extended HIPAA obligations to Business Associates, updated enforcement.</div></div>
+            <div class="timeline-item"><div class="timeline-dot" style="background:var(--accent4)"></div><div class="timeline-year">2021–Present</div><div class="timeline-event">Ongoing Modernization</div><div class="timeline-desc">Proposed rules on information blocking, AI guidance, telehealth provisions.</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Who Does HIPAA Cover?</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="label">Covered Entities (CEs)</div>
+              <div class="value">Healthcare providers, health plans, and healthcare clearinghouses that transmit PHI electronically.</div>
+            </div>
+            <div class="info-item green">
+              <div class="label">Business Associates (BAs)</div>
+              <div class="value">Third parties that create, receive, maintain, or transmit PHI on behalf of a CE (e.g., billing companies, cloud storage, EHR vendors).</div>
+            </div>
+            <div class="info-item amber">
+              <div class="label">Subcontractors</div>
+              <div class="value">Entities that work for Business Associates and handle PHI. Also bound by HIPAA under the Omnibus Rule.</div>
+            </div>
+            <div class="info-item red">
+              <div class="label">NOT Covered</div>
+              <div class="value">Employers (as employers), life insurers, workers' comp carriers, most schools — unless they also act as a health plan.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>What is Protected Health Information (PHI)?</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:16px;">PHI is any individually identifiable health information that is created, received, maintained, or transmitted by a CE or BA. It includes 18 identifiers:</p>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">1. Names</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">2. Geographic data (smaller than state)</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">3. Dates (except year)</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">4. Phone numbers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">5. Fax numbers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">6. Email addresses</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">7. Social Security numbers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">8. Medical record numbers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">9. Health plan beneficiary #</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">10. Account numbers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">11. Certificate/license #</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">12. Vehicle identifiers/VINs</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">13. Device identifiers/serial #</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">14. Web URLs</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">15. IP addresses</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">16. Biometric identifiers</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">17. Full-face photographs</div>
+            <div style="background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text2)">18. Any other unique identifier</div>
+          </div>
+        </div>
+
+        <!-- M1 QUIZ -->
+        <div class="quiz-card" id="m1-quiz">
+          <div class="quiz-progress">Quiz 1/3 — Foundations</div>
+          <div class="quiz-question" id="m1-q">Which of the following is NOT considered a Business Associate under HIPAA?</div>
+          <div id="m1-options">
+            <div class="quiz-option" onclick="answerM1(0)"><div class="option-letter">A</div>A cloud storage company that stores encrypted ePHI</div>
+            <div class="quiz-option" onclick="answerM1(1)"><div class="option-letter">B</div>A billing company that processes claims with PHI</div>
+            <div class="quiz-option" onclick="answerM1(2)"><div class="option-letter">C</div>A hospital cafeteria vendor that never accesses PHI</div>
+            <div class="quiz-option" onclick="answerM1(3)"><div class="option-letter">D</div>An EHR software company hosting patient data</div>
+          </div>
+          <div class="quiz-feedback" id="m1-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('home')">← Dashboard</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m2')">Privacy Rule →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 2: PRIVACY RULE ===== -->
+      <div class="screen" id="screen-m2">
+        <div class="module-header">
+          <div class="module-tag">🔒 Module 2 · Privacy Rule</div>
+          <div class="module-title">The HIPAA Privacy Rule</div>
+          <div class="module-desc">The Privacy Rule (45 CFR Part 164, Subpart E) establishes standards for the use and disclosure of PHI, and grants patients rights over their health information.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>The Six Patient Rights Under HIPAA</h3>
+          <div class="info-grid">
+            <div class="info-item"><div class="label">Right of Access</div><div class="value">Patients can request copies of their PHI in designated record sets within 30 days (extendable to 60).</div></div>
+            <div class="info-item green"><div class="label">Right to Amend</div><div class="value">Patients may request corrections to their PHI. CEs may deny if records are accurate and complete.</div></div>
+            <div class="info-item amber"><div class="label">Right to Accounting of Disclosures</div><div class="value">Right to a list of disclosures made for purposes other than TPO for the past 6 years.</div></div>
+            <div class="info-item purple"><div class="label">Right to Request Restrictions</div><div class="value">Patients can ask CEs to limit certain uses or disclosures of their PHI.</div></div>
+            <div class="info-item"><div class="label">Right to Confidential Communications</div><div class="value">Patients may request that communications occur by alternative means or at alternative locations.</div></div>
+            <div class="info-item red"><div class="label">Right to Complain</div><div class="value">Patients may file complaints with the CE or with the Office for Civil Rights (OCR).</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Permitted Uses & Disclosures</h3>
+          <table class="data-table">
+            <thead><tr><th>Purpose</th><th>Authorization Required?</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Treatment (T)</strong></td><td><span class="badge badge-green">No</span></td><td>Sharing with treating providers; primary care to specialist referrals</td></tr>
+              <tr><td><strong>Payment (P)</strong></td><td><span class="badge badge-green">No</span></td><td>Billing insurers, coordination of benefits</td></tr>
+              <tr><td><strong>Operations (O)</strong></td><td><span class="badge badge-green">No</span></td><td>Quality assessment, training, audits, compliance activities</td></tr>
+              <tr><td><strong>Public Health</strong></td><td><span class="badge badge-green">No</span></td><td>Reporting to CDC, state health departments, disease registries</td></tr>
+              <tr><td><strong>Law Enforcement</strong></td><td><span class="badge badge-amber">Conditional</span></td><td>Must meet specific legal conditions; subpoena or court order</td></tr>
+              <tr><td><strong>Research</strong></td><td><span class="badge badge-amber">Conditional</span></td><td>IRB waiver, de-identified data, or full patient authorization</td></tr>
+              <tr><td><strong>Marketing</strong></td><td><span class="badge badge-red">Yes</span></td><td>Written authorization required unless it meets narrow exceptions</td></tr>
+              <tr><td><strong>Sale of PHI</strong></td><td><span class="badge badge-red">Yes</span></td><td>Explicit authorization always required</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block">
+          <h3>Minimum Necessary Standard</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:16px;">CEs must make reasonable efforts to limit PHI use and disclosure to the minimum necessary to accomplish the intended purpose.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="info-item green"><div class="label">✅ Compliant</div><div class="value">ER physician accesses only the current patient's chart during treatment.</div></div>
+            <div class="info-item red"><div class="label">❌ Violation</div><div class="value">Receptionist accesses full medical histories of all patients out of curiosity.</div></div>
+            <div class="info-item green"><div class="label">✅ Compliant</div><div class="value">Billing staff accesses diagnosis codes and insurance info needed for a claim.</div></div>
+            <div class="info-item red"><div class="label">❌ Violation</div><div class="value">HR manager accesses employee's mental health records not related to FMLA request.</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Notice of Privacy Practices (NPP)</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:12px;">All covered entities must provide a Notice of Privacy Practices to patients:</p>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">What must the NPP include? <span class="arrow">▾</span></div>
+            <div class="accordion-body">Description of how PHI may be used; patient rights; CE duties (including maintaining privacy); how patients can complain; effective date. Must be written in plain language. Posted at physical service delivery site and on the website.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">When must NPP be provided? <span class="arrow">▾</span></div>
+            <div class="accordion-body">First date of service (or by first delivery for electronic providers). Must make a good-faith effort to obtain written acknowledgment that the patient received the NPP — but acknowledgment is not legally required from the patient.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">De-identification methods <span class="arrow">▾</span></div>
+            <div class="accordion-body"><strong>Expert Determination:</strong> A qualified statistician certifies the risk of re-identification is very small.<br><br><strong>Safe Harbor:</strong> Remove all 18 specified identifiers. No knowledge that remaining info could identify. Data is then no longer PHI and not subject to HIPAA.</div>
+          </div>
+        </div>
+
+        <!-- M2 QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-progress">Quiz — Privacy Rule</div>
+          <div class="quiz-question">A hospital shares a patient's lab results with their specialist for treatment. Which rule applies?</div>
+          <div id="m2-options">
+            <div class="quiz-option" onclick="answerQuiz('m2',0,1)"><div class="option-letter">A</div>This requires a signed patient authorization form</div>
+            <div class="quiz-option" onclick="answerQuiz('m2',1,1)"><div class="option-letter">B</div>This is a permitted disclosure under Treatment (TPO) — no authorization needed</div>
+            <div class="quiz-option" onclick="answerQuiz('m2',2,1)"><div class="option-letter">C</div>This is not allowed without de-identifying the data first</div>
+            <div class="quiz-option" onclick="answerQuiz('m2',3,1)"><div class="option-letter">D</div>This requires a Business Associate Agreement</div>
+          </div>
+          <div class="quiz-feedback" id="m2-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m1')">← Foundations</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m3')">Security Rule →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 3: SECURITY RULE ===== -->
+      <div class="screen" id="screen-m3">
+        <div class="module-header">
+          <div class="module-tag">🛡️ Module 3 · Security Rule</div>
+          <div class="module-title">The HIPAA Security Rule</div>
+          <div class="module-desc">45 CFR Part 164, Subpart C — Requires covered entities and business associates to implement safeguards to protect electronic PHI (ePHI) confidentiality, integrity, and availability.</div>
+        </div>
+
+        <div class="notice notice-info">The Security Rule applies ONLY to ePHI — electronically stored or transmitted health information. Paper PHI is covered by the Privacy Rule but not the Security Rule.</div>
+
+        <div class="content-block">
+          <h3>Three Pillars of the Security Rule</h3>
+          <div class="info-grid">
+            <div class="info-item" style="grid-column:span 2;border-left-color:var(--accent)">
+              <div class="label">🏢 Administrative Safeguards (45 CFR §164.308)</div>
+              <div class="value">The largest category — policies, procedures, and workforce training. Includes risk analysis, risk management, workforce security, access management, contingency planning, and evaluation requirements.</div>
+            </div>
+            <div class="info-item green">
+              <div class="label">🏗️ Physical Safeguards (45 CFR §164.310)</div>
+              <div class="value">Facility access controls, workstation use policies, device and media controls. Prevents unauthorized physical access to ePHI systems.</div>
+            </div>
+            <div class="info-item purple">
+              <div class="label">💻 Technical Safeguards (45 CFR §164.312)</div>
+              <div class="value">Access controls, audit controls, integrity controls, transmission security (encryption). Protects ePHI via technology.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Required vs. Addressable Specifications</h3>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px;">Each Security Rule standard has implementation specifications labeled as either <strong>Required</strong> or <strong>Addressable</strong>.</p>
+          <table class="data-table">
+            <thead><tr><th>Type</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-red">Required</span></td>
+                <td>Must be implemented — no flexibility regardless of organization size or resources</td>
+                <td>Unique user identification, emergency access procedure, automatic logoff</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-amber">Addressable</span></td>
+                <td>Must assess whether it's reasonable and appropriate. If not implemented, must document why and implement an equivalent alternative</td>
+                <td>Encryption and decryption of ePHI at rest; automatic logoff (this one can be adapted)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="notice notice-warn" style="margin-top:12px">⚠️ "Addressable" does NOT mean optional. It means you must assess and justify. Failure to document a risk-based decision is itself a violation.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>Risk Analysis — The Foundation of Security Compliance</h3>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">The Risk Analysis is the most critical Security Rule requirement. OCR finds risk analysis deficiencies in nearly every enforcement action.</p>
+          <div style="counter-reset:steps">
+            <div class="info-item" style="margin-bottom:10px"><div class="label">Step 1 — Scope</div><div class="value">Identify all ePHI: where it is created, received, maintained, transmitted — including all systems, applications, and media.</div></div>
+            <div class="info-item green" style="margin-bottom:10px"><div class="label">Step 2 — Threats & Vulnerabilities</div><div class="value">Identify potential threats (natural, environmental, human) and vulnerabilities. Use threat modeling, pen testing, vulnerability scans.</div></div>
+            <div class="info-item amber" style="margin-bottom:10px"><div class="label">Step 3 — Current Controls</div><div class="value">Assess existing security measures. Document what is already protecting ePHI and how effective those controls are.</div></div>
+            <div class="info-item purple" style="margin-bottom:10px"><div class="label">Step 4 — Likelihood & Impact</div><div class="value">Estimate the probability that a threat will exploit a vulnerability and the impact if it does. Use a risk matrix.</div></div>
+            <div class="info-item red"><div class="label">Step 5 — Risk Management</div><div class="value">Implement security measures to reduce identified risks to a reasonable and appropriate level. Document all decisions.</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Key Technical Controls</h3>
+          <table class="data-table">
+            <thead><tr><th>Control</th><th>Required/Addressable</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Unique User IDs</td><td><span class="badge badge-red">Required</span></td><td>Each user must have a unique identifier — no shared accounts</td></tr>
+              <tr><td>Emergency Access</td><td><span class="badge badge-red">Required</span></td><td>Procedure for obtaining necessary ePHI during an emergency</td></tr>
+              <tr><td>Automatic Logoff</td><td><span class="badge badge-amber">Addressable</span></td><td>Terminate sessions after a period of inactivity</td></tr>
+              <tr><td>Encryption at Rest</td><td><span class="badge badge-amber">Addressable</span></td><td>Render ePHI unusable/unreadable if a device is stolen</td></tr>
+              <tr><td>Encryption in Transit</td><td><span class="badge badge-amber">Addressable</span></td><td>TLS/SSL for ePHI transmitted over networks</td></tr>
+              <tr><td>Audit Controls</td><td><span class="badge badge-red">Required</span></td><td>Hardware, software, procedural mechanisms that record and examine activity</td></tr>
+              <tr><td>Integrity Controls</td><td><span class="badge badge-amber">Addressable</span></td><td>Ensures ePHI is not altered or destroyed in an unauthorized manner</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- M3 QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-progress">Quiz — Security Rule</div>
+          <div class="quiz-question">A small rural clinic cannot afford to implement full ePHI encryption at rest for all their devices. What is the HIPAA-compliant approach?</div>
+          <div id="m3-options">
+            <div class="quiz-option" onclick="answerQuiz('m3',0,2)"><div class="option-letter">A</div>They are exempt from encryption because they are a small provider</div>
+            <div class="quiz-option" onclick="answerQuiz('m3',1,2)"><div class="option-letter">B</div>Encryption is required, so they must implement it regardless of cost</div>
+            <div class="quiz-option" onclick="answerQuiz('m3',2,2)"><div class="option-letter">C</div>Since encryption is "Addressable," document the risk analysis, implement alternative controls, and document the reasoning</div>
+            <div class="quiz-option" onclick="answerQuiz('m3',3,2)"><div class="option-letter">D</div>They can skip encryption as long as they have strong physical security</div>
+          </div>
+          <div class="quiz-feedback" id="m3-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m2')">← Privacy Rule</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m4')">Breach Notification →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 4: BREACH NOTIFICATION ===== -->
+      <div class="screen" id="screen-m4">
+        <div class="module-header">
+          <div class="module-tag">🔔 Module 4 · Breach Notification</div>
+          <div class="module-title">Breach Notification Rule</div>
+          <div class="module-desc">The Breach Notification Rule (45 CFR §164.400-414), added by HITECH, requires CEs and BAs to notify affected individuals, HHS, and sometimes the media after a breach of unsecured PHI.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>What is a Breach?</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:14px;">A breach is the acquisition, access, use, or disclosure of PHI in a manner not permitted by the Privacy Rule which compromises the security or privacy of the PHI.</p>
+          <div class="notice notice-danger">🚨 Presumption of Breach: Any impermissible disclosure is PRESUMED to be a breach unless the CE or BA can demonstrate that there is a LOW probability that the PHI was compromised using the 4-Factor Risk Assessment.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>The 4-Factor Risk Assessment</h3>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Use this to determine if an impermissible disclosure is a reportable breach:</p>
+          <div class="info-grid">
+            <div class="info-item"><div class="label">Factor 1 — Nature & Extent of PHI</div><div class="value">What types of PHI were involved? What was the likelihood of re-identification? Clinical data + SSN = high risk.</div></div>
+            <div class="info-item green"><div class="label">Factor 2 — Who Accessed the PHI</div><div class="value">Was it an authorized person who made a mistake, or an unauthorized external party? Was there malicious intent?</div></div>
+            <div class="info-item amber"><div class="label">Factor 3 — Was PHI Actually Acquired or Viewed?</div><div class="value">Was the data actually accessed or only potentially accessible? (e.g., server breach where logs show no access)</div></div>
+            <div class="info-item purple"><div class="label">Factor 4 — Mitigation</div><div class="value">Has the risk been mitigated? For example, data was encrypted and the key was not exposed; PHI was returned and destroyed without use.</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Notification Requirements & Timelines</h3>
+          <table class="data-table">
+            <thead><tr><th>Who to Notify</th><th>Timeline</th><th>Method</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Affected Individuals</strong></td>
+                <td><span class="badge badge-red">60 days from discovery</span></td>
+                <td>First class mail (email if preference established). Substitute notice for 10+ undeliverable addresses.</td>
+              </tr>
+              <tr>
+                <td><strong>HHS (OCR) — Small Breach</strong><br><span style="font-size:11px;color:var(--text3)">Under 500 individuals</span></td>
+                <td><span class="badge badge-amber">Within 60 days of calendar year end</span></td>
+                <td>Log on HHS website annually</td>
+              </tr>
+              <tr>
+                <td><strong>HHS (OCR) — Large Breach</strong><br><span style="font-size:11px;color:var(--text3)">500+ individuals</span></td>
+                <td><span class="badge badge-red">Within 60 days of discovery</span></td>
+                <td>Online HHS portal submission</td>
+              </tr>
+              <tr>
+                <td><strong>Media (State/Local)</strong></td>
+                <td><span class="badge badge-red">60 days — same as above</span></td>
+                <td>Required only if 500+ residents in a state/jurisdiction are affected</td>
+              </tr>
+              <tr>
+                <td><strong>Business Associate → CE</strong></td>
+                <td><span class="badge badge-amber">Without unreasonable delay, max 60 days</span></td>
+                <td>Written notification; CE then completes the above notifications</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block">
+          <h3>Breach Exclusions (Not Reportable)</h3>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Unintentional access by workforce member <span class="arrow">▾</span></div>
+            <div class="accordion-body">An employee accidentally accesses wrong patient record within scope of authority, does not retain or further disclose the information, and acts in good faith.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Inadvertent disclosure within the same CE/BA <span class="arrow">▾</span></div>
+            <div class="accordion-body">PHI shared between two authorized employees of the same organization where it would not have been further used or disclosed impermissibly.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Recipient cannot retain the information <span class="arrow">▾</span></div>
+            <div class="accordion-body">The unauthorized person to whom disclosure was made would not reasonably have been able to retain the information (e.g., a quick verbal disclosure corrected immediately).</div>
+          </div>
+        </div>
+
+        <!-- M4 QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-progress">Quiz — Breach Notification</div>
+          <div class="quiz-question">A hospital discovers on March 15th that an employee emailed an unencrypted spreadsheet with 600 patients' PHI to their personal email by mistake. When is the latest they must notify HHS?</div>
+          <div id="m4-options">
+            <div class="quiz-option" onclick="answerQuiz('m4',0,1)"><div class="option-letter">A</div>December 31st of the same year</div>
+            <div class="quiz-option" onclick="answerQuiz('m4',1,1)"><div class="option-letter">B</div>May 14th (within 60 days of discovery)</div>
+            <div class="quiz-option" onclick="answerQuiz('m4',2,1)"><div class="option-letter">C</div>Within 24 hours — this is a large breach</div>
+            <div class="quiz-option" onclick="answerQuiz('m4',3,1)"><div class="option-letter">D</div>No need to notify HHS if the employee immediately deleted the email</div>
+          </div>
+          <div class="quiz-feedback" id="m4-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m3')">← Security Rule</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m5')">Enforcement →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 5: ENFORCEMENT ===== -->
+      <div class="screen" id="screen-m5">
+        <div class="module-header">
+          <div class="module-tag">⚖️ Module 5 · Enforcement</div>
+          <div class="module-title">Enforcement & Penalties</div>
+          <div class="module-desc">The Office for Civil Rights (OCR) within HHS enforces HIPAA. The DOJ enforces criminal provisions. Understanding penalty tiers and what triggers enforcement is critical for compliance officers.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>Civil Monetary Penalty Tiers (Per Violation Category)</h3>
+          <table class="data-table">
+            <thead><tr><th>Tier</th><th>Culpability Level</th><th>Min per Violation</th><th>Max per Violation</th><th>Annual Cap</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-green">Tier 1</span></td><td>Did not know & couldn't have known</td><td>$100</td><td>$50,000</td><td>$25,000</td></tr>
+              <tr><td><span class="badge badge-amber">Tier 2</span></td><td>Reasonable cause (not willful neglect)</td><td>$1,000</td><td>$50,000</td><td>$100,000</td></tr>
+              <tr><td><span class="badge badge-red">Tier 3</span></td><td>Willful neglect — corrected</td><td>$10,000</td><td>$50,000</td><td>$250,000</td></tr>
+              <tr><td><span class="badge badge-red" style="background:rgba(239,68,68,0.25)">Tier 4</span></td><td>Willful neglect — not corrected</td><td>$50,000</td><td>$50,000</td><td>$1,500,000</td></tr>
+            </tbody>
+          </table>
+          <div class="notice notice-warn" style="margin-top:12px">⚠️ As of 2023, OCR applies annual caps per violation category — violations of multiple provisions can result in penalties exceeding $1.5M for a single investigation.</div>
+        </div>
+
+        <div class="content-block">
+          <h3>Criminal Penalties (DOJ Enforcement)</h3>
+          <div class="info-grid">
+            <div class="info-item"><div class="label">Level 1 — Knowingly obtaining/disclosing PHI</div><div class="value">Up to $50,000 fine + 1 year imprisonment</div></div>
+            <div class="info-item amber"><div class="label">Level 2 — False pretenses</div><div class="value">Up to $100,000 fine + 5 years imprisonment</div></div>
+            <div class="info-item red"><div class="label">Level 3 — Intent to sell, transfer, or use for commercial advantage</div><div class="value">Up to $250,000 fine + 10 years imprisonment</div></div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>What Triggers an OCR Investigation?</h3>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Patient / Individual Complaints <span class="arrow">▾</span></div>
+            <div class="accordion-body">The most common trigger. Patients file complaints directly with OCR. OCR must investigate complaints that allege a violation and determine if the complaint has merit.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Breach Notifications Triggering Investigation <span class="arrow">▾</span></div>
+            <div class="accordion-body">Large breaches (500+) are publicly listed on OCR's "Wall of Shame." OCR may open an investigation into any breach. All major breaches are reviewed.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">OCR Audit Program <span class="arrow">▾</span></div>
+            <div class="accordion-body">OCR conducts audits of CEs and BAs to ensure compliance. Audit protocols focus on risk analysis, breach notification, and patient access rights.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Media Reports / Self-Disclosure <span class="arrow">▾</span></div>
+            <div class="accordion-body">OCR monitors news for healthcare data incidents. Self-disclosure can sometimes mitigate penalties under the Voluntary Disclosure Policy.</div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Top OCR Enforcement Findings (Common Violations)</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)">
+              <div style="flex:0 0 200px">Risk Analysis failure</div>
+              <div class="risk-meter"><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar high"></div></div>
+              <div style="color:var(--accent5);font-size:12px">#1 Finding</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)">
+              <div style="flex:0 0 200px">Access controls</div>
+              <div class="risk-meter"><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar high"></div><div class="risk-bar off"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)">
+              <div style="flex:0 0 200px">Patient right of access</div>
+              <div class="risk-meter"><div class="risk-bar med"></div><div class="risk-bar med"></div><div class="risk-bar med"></div><div class="risk-bar off"></div><div class="risk-bar off"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)">
+              <div style="flex:0 0 200px">Minimum necessary</div>
+              <div class="risk-meter"><div class="risk-bar med"></div><div class="risk-bar med"></div><div class="risk-bar off"></div><div class="risk-bar off"></div><div class="risk-bar off"></div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)">
+              <div style="flex:0 0 200px">Missing/inadequate BAAs</div>
+              <div class="risk-meter"><div class="risk-bar med"></div><div class="risk-bar med"></div><div class="risk-bar off"></div><div class="risk-bar off"></div><div class="risk-bar off"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M5 QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-progress">Quiz — Enforcement</div>
+          <div class="quiz-question">A hospital knowingly ignored patient requests for medical records for over a year. What penalty tier would most likely apply?</div>
+          <div id="m5-options">
+            <div class="quiz-option" onclick="answerQuiz('m5',0,3)"><div class="option-letter">A</div>Tier 1 — they didn't know they were violating HIPAA</div>
+            <div class="quiz-option" onclick="answerQuiz('m5',1,3)"><div class="option-letter">B</div>Tier 2 — this is reasonable cause</div>
+            <div class="quiz-option" onclick="answerQuiz('m5',2,3)"><div class="option-letter">C</div>Tier 3 — willful neglect that was corrected before OCR action</div>
+            <div class="quiz-option" onclick="answerQuiz('m5',3,3)"><div class="option-letter">D</div>Tier 4 — willful neglect not corrected, up to $1.5M annual cap</div>
+          </div>
+          <div class="quiz-feedback" id="m5-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m4')">← Breach Notification</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m6')">AI & HIPAA →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 6: AI & HIPAA ===== -->
+      <div class="screen" id="screen-m6">
+        <div class="module-header">
+          <div class="module-tag">🤖 Module 6 · Advanced</div>
+          <div class="module-title">AI & HIPAA Compliance</div>
+          <div class="module-desc">Artificial intelligence is transforming healthcare. This module covers how HIPAA applies to AI tools, the risks of generative AI, Business Associate obligations for AI vendors, and governance frameworks for AI in health data.</div>
+        </div>
+
+        <div class="notice notice-warn">🤖 AI does not change HIPAA. The regulations apply to how PHI is used regardless of whether a human or algorithm processes it. AI amplifies both the potential and the risk.</div>
+
+        <div class="content-block">
+          <h3>Where AI Intersects with HIPAA</h3>
+          <div class="ai-feature">
+            <div class="ai-label">Use Case 1 — Clinical AI</div>
+            <h4>Diagnostic & Predictive Models</h4>
+            <p>AI tools that analyze medical images, predict sepsis, or identify high-risk patients process ePHI. The AI vendor is typically a Business Associate and must sign a BAA. The CE must include AI systems in its risk analysis.</p>
+          </div>
+          <div class="ai-feature">
+            <div class="ai-label">Use Case 2 — Generative AI</div>
+            <h4>LLMs, Chatbots & Clinical Documentation</h4>
+            <p>Tools like AI scribes, coding assistants, and patient-facing chatbots may process PHI. Using a public LLM (e.g., ChatGPT without a BAA) to process PHI is a HIPAA violation. Healthcare organizations must obtain HIPAA-compliant API agreements.</p>
+          </div>
+          <div class="ai-feature">
+            <div class="ai-label">Use Case 3 — De-identified Data & AI Training</div>
+            <h4>Training Models on Patient Data</h4>
+            <p>Training an AI model on PHI requires authorization or a valid de-identification method. De-identified data may be used without restriction — but re-identification risk must be assessed. Federated learning is an emerging privacy-preserving approach.</p>
+          </div>
+          <div class="ai-feature">
+            <div class="ai-label">Use Case 4 — AI in Compliance</div>
+            <h4>Using AI for HIPAA Compliance Itself</h4>
+            <p>AI tools are increasingly used for automated risk assessments, anomaly detection in access logs, consent management, and breach detection. These tools may also be BAs if they process PHI.</p>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Business Associate Agreements (BAAs) for AI Vendors</h3>
+          <p style="font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:14px;">A BAA is a legally binding contract required before a BA can receive, create, or process PHI. For AI vendors, special provisions are critical:</p>
+          <table class="data-table">
+            <thead><tr><th>BAA Requirement</th><th>AI-Specific Concern</th></tr></thead>
+            <tbody>
+              <tr><td>Data use limitation</td><td>Does the AI vendor use your PHI to train their models? (Must be prohibited or authorized)</td></tr>
+              <tr><td>Security safeguards</td><td>What encryption, access controls, and audit capabilities does the AI system have?</td></tr>
+              <tr><td>Breach notification</td><td>AI systems can be compromised; vendor must notify within required timeframes</td></tr>
+              <tr><td>Return/destruction of data</td><td>Can all PHI be purged from the AI model after the relationship ends? (Complex for ML models)</td></tr>
+              <tr><td>Subcontractors</td><td>AI vendors often use cloud infrastructure (AWS, Azure, GCP) — these become sub-BAs</td></tr>
+              <tr><td>Model governance</td><td>Who has oversight of AI decisions impacting patient care? How are errors audited?</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block">
+          <h3>AI Risks: The HIPAA Threat Matrix</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="background:var(--bg3);border-radius:var(--radius2);padding:14px;border-left:3px solid var(--accent5)">
+              <div style="font-size:12px;color:var(--accent5);margin-bottom:4px;font-family:'JetBrains Mono',monospace">HIGH RISK</div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:4px">Training LLMs on un-de-identified patient records</div>
+              <div style="font-size:12px;color:var(--text3)">PHI embedded in model weights; potential data leakage through model outputs</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--radius2);padding:14px;border-left:3px solid var(--accent5)">
+              <div style="font-size:12px;color:var(--accent5);margin-bottom:4px;font-family:'JetBrains Mono',monospace">HIGH RISK</div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:4px">Staff using consumer AI tools (no BAA) with PHI</div>
+              <div style="font-size:12px;color:var(--text3)">Pasting patient notes into ChatGPT, Gemini, or similar without enterprise agreements</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--radius2);padding:14px;border-left:3px solid var(--accent4)">
+              <div style="font-size:12px;color:var(--accent4);margin-bottom:4px;font-family:'JetBrains Mono',monospace">MEDIUM RISK</div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:4px">AI-generated inferences creating new PHI categories</div>
+              <div style="font-size:12px;color:var(--text3)">Predictive risk scores, mental health inferences — even if input was de-identified</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--radius2);padding:14px;border-left:3px solid var(--accent4)">
+              <div style="font-size:12px;color:var(--accent4);margin-bottom:4px;font-family:'JetBrains Mono',monospace">MEDIUM RISK</div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:4px">AI re-identification of de-identified datasets</div>
+              <div style="font-size:12px;color:var(--text3)">ML models can sometimes re-identify individuals from "safe harbor" de-identified data</div>
+            </div>
+            <div style="background:var(--bg3);border-radius:var(--radius2);padding:14px;border-left:3px solid var(--accent3)">
+              <div style="font-size:12px;color:var(--accent3);margin-bottom:4px;font-family:'JetBrains Mono',monospace">MANAGED RISK</div>
+              <div style="font-size:14px;font-weight:500;margin-bottom:4px">HIPAA-compliant AI platforms with signed BAAs</div>
+              <div style="font-size:12px;color:var(--text3)">AWS HealthLake, Azure Health Data Services, Google Cloud Healthcare API — all offer BAAs</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-block">
+          <h3>Emerging AI & Health Data Regulations</h3>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">HHS Draft Guidance on AI in Healthcare (2024) <span class="arrow">▾</span></div>
+            <div class="accordion-body">HHS has signaled that AI systems processing PHI are BAs. Algorithmic decision-making tools in clinical settings may be subject to additional oversight. Draft guidance emphasizes transparency, explainability, and bias auditing.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">FDA AI/ML-Based Software as a Medical Device (SaMD) <span class="arrow">▾</span></div>
+            <div class="accordion-body">AI diagnostic tools may require FDA clearance as SaMD. This layer is separate from HIPAA but creates additional compliance requirements. Data used to train SaMD must be validated and documented.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">Information Blocking Rule (21st Century Cures Act) <span class="arrow">▾</span></div>
+            <div class="accordion-body">Prohibits practices that interfere with access, exchange, or use of Electronic Health Information (EHI). Applies to health IT developers and certain CEs. AI systems that restrict data portability could trigger information blocking liability.</div>
+          </div>
+          <div class="accordion-item" onclick="toggleAccordion(this)">
+            <div class="accordion-header">State Laws: California CMIA & Others <span class="arrow">▾</span></div>
+            <div class="accordion-body">California's Confidentiality of Medical Information Act (CMIA) may apply to health apps and AI tools not covered by HIPAA. Washington's My Health MY Data Act (2023) has broader health data protections. Always check state law alongside federal HIPAA.</div>
+          </div>
+        </div>
+
+        <!-- M6 QUIZ -->
+        <div class="quiz-card">
+          <div class="quiz-progress">Quiz — AI & HIPAA</div>
+          <div class="quiz-question">A hospital wants to use a popular AI chatbot service (without a BAA) to help nurses summarize patient notes. This is:</div>
+          <div id="m6-options">
+            <div class="quiz-option" onclick="answerQuiz('m6',0,2)"><div class="option-letter">A</div>Permissible — AI tools are considered the nurses' "tools" and not a third-party</div>
+            <div class="quiz-option" onclick="answerQuiz('m6',1,2)"><div class="option-letter">B</div>Permissible — if the chatbot doesn't permanently store the data</div>
+            <div class="quiz-option" onclick="answerQuiz('m6',2,2)"><div class="option-letter">C</div>A HIPAA violation — the AI vendor is acting as a BA and a BAA is required before any PHI is processed</div>
+            <div class="quiz-option" onclick="answerQuiz('m6',3,2)"><div class="option-letter">D</div>Only a violation if the chatbot shares the data with third parties</div>
+          </div>
+          <div class="quiz-feedback" id="m6-feedback"></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m5')">← Enforcement</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('m7')">Scenarios →</button>
+        </div>
+      </div>
+
+      <!-- ===== MODULE 7: SCENARIOS ===== -->
+      <div class="screen" id="screen-m7">
+        <div class="module-header">
+          <div class="module-tag">🎯 Module 7 · Simulations</div>
+          <div class="module-title">Real-World Scenarios</div>
+          <div class="module-desc">Make compliance decisions in realistic situations. Each scenario tests your ability to apply HIPAA rules to complex, real-world situations faced by data governance professionals.</div>
+        </div>
+
+        <div id="scenario-container">
+          <!-- Scenarios rendered by JS -->
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-ghost" onclick="goto('m6')">← AI & HIPAA</button>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" onclick="goto('glossary')">Glossary →</button>
+        </div>
+      </div>
+
+      <!-- ===== GLOSSARY ===== -->
+      <div class="screen" id="screen-glossary">
+        <div class="module-header">
+          <div class="module-tag">📖 Reference</div>
+          <div class="module-title">HIPAA Glossary</div>
+          <div class="module-desc">Comprehensive definitions of all key HIPAA terms, acronyms, and regulatory concepts.</div>
+        </div>
+
+        <input class="glossary-search" type="text" placeholder="Search terms..." oninput="filterGlossary(this.value)" />
+
+        <div class="glossary-grid" id="glossary-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  currentScreen: 'home',
+  completedModules: new Set(),
+  quizScores: {},
+  totalQuestions: 0,
+  correctAnswers: 0,
+  scenariosDone: 0
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const screenTitles = {
+  home: ['Welcome to HIPAA Pro Training', 'Healthcare Data Governance & Compliance Certification'],
+  m1: ['Module 1 — HIPAA Foundations', 'History · PHI Identifiers · Covered Entities · Business Associates'],
+  m2: ['Module 2 — Privacy Rule', 'Patient Rights · TPO · Minimum Necessary · NPP · De-identification'],
+  m3: ['Module 3 — Security Rule', 'Administrative · Physical · Technical Safeguards · Risk Analysis'],
+  m4: ['Module 4 — Breach Notification', 'Discovery · 4-Factor Test · Notification Timelines · HHS Reporting'],
+  m5: ['Module 5 — Enforcement & Penalties', 'OCR · Civil Monetary Penalties · Criminal Penalties · Audits'],
+  m6: ['Module 6 — AI & HIPAA', 'Generative AI · BAAs for AI Vendors · De-identification · Emerging Regulations'],
+  m7: ['Module 7 — Scenarios & Simulations', 'Real-world compliance decisions and case simulations'],
+  glossary: ['HIPAA Glossary', 'Searchable reference for all key terms and acronyms']
+};
+
+const moduleOrder = ['home','m1','m2','m3','m4','m5','m6','m7','glossary'];
+
+function goto(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) {
+      n.classList.add('active');
+    }
+  });
+
+  const titles = screenTitles[id] || ['Training', ''];
+  document.getElementById('topbar-title').textContent = titles[0];
+  document.getElementById('topbar-meta').textContent = titles[1];
+  state.currentScreen = id;
+
+  if (id !== 'home') {
+    state.completedModules.add(id);
+    updateProgress();
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function nextModule() {
+  const idx = moduleOrder.indexOf(state.currentScreen);
+  if (idx < moduleOrder.length - 1) goto(moduleOrder[idx + 1]);
+}
+
+function updateProgress() {
+  const total = 8;
+  const done = state.completedModules.size;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('stat-complete').textContent = done;
+  const score = state.totalQuestions > 0 ? Math.round((state.correctAnswers / state.totalQuestions) * 100) : 0;
+  document.getElementById('stat-score').textContent = score + '%';
+}
+
+// ============================================================
+// QUIZ ENGINE
+// ============================================================
+const quizAnswers = {
+  m1: { correct: 2, feedback: { correct: '✅ Correct! A cafeteria vendor that never accesses PHI is NOT a Business Associate. To be a BA, the entity must create, receive, maintain, or transmit PHI on behalf of the CE. A vendor with no PHI access — regardless of their physical presence in the facility — is not covered.', wrong: '❌ Not quite. The correct answer is C — the cafeteria vendor. Cloud storage (A), billing companies (B), and EHR vendors (D) all handle PHI and are Business Associates. The cafeteria vendor never touches PHI, so they have no BA relationship.' }},
+  m2: { correct: 1, feedback: { correct: '✅ Correct! Treatment is one of the three primary TPO (Treatment, Payment, Operations) permitted uses under the Privacy Rule. Sharing lab results between treating providers is explicitly allowed without patient authorization.', wrong: '❌ That is not correct. Treatment disclosures are a core TPO permitted use — no authorization is required. Requiring authorization for routine treatment communications would severely impair care delivery.' }},
+  m3: { correct: 2, feedback: { correct: '✅ Correct! Since encryption is "Addressable" (not Required), the clinic must: (1) assess whether encryption is reasonable and appropriate for their situation, (2) if not implementing it, document the reasoning and implement equivalent alternative controls, and (3) document everything. Ignoring it without documentation is a violation.', wrong: '❌ Incorrect. "Addressable" does not mean optional or exempt. Small providers are not automatically exempt from any HIPAA provision. The correct approach is to document a risk-based decision and implement compensating controls.' }},
+  m4: { correct: 1, feedback: { correct: '✅ Correct! 600 patients is over 500, making this a large breach. Discovery was March 15th. Large breaches must be reported to HHS within 60 days of discovery — putting the deadline at approximately May 14th. They must also notify affected individuals and local media within the same 60-day window.', wrong: '❌ Not correct. 600 patients exceeds the 500-person threshold, so this is a "large breach." Large breaches must be reported to HHS within 60 days of discovery (not end of year). The end-of-year reporting is only for breaches under 500 individuals.' }},
+  m5: { correct: 3, feedback: { correct: '✅ Correct! Knowingly ignoring patient access rights for over a year is textbook willful neglect that was not corrected prior to OCR involvement. Tier 4 carries the highest penalty — up to $50,000 per violation with an annual cap of $1,500,000. Access right violations are one of OCR\'s current enforcement priorities.', wrong: '❌ Incorrect. Tier 4 applies here. "Knowingly" + prolonged pattern + no correction = willful neglect not corrected. This is the most serious tier. OCR has issued multiple six-figure settlements specifically for patient access right violations.' }},
+  m6: { correct: 2, feedback: { correct: '✅ Correct! Any third-party service that creates, receives, maintains, or transmits PHI on behalf of a covered entity is a Business Associate. A BAA must be executed BEFORE any PHI flows to that vendor. Using a chatbot without a BAA is an immediate HIPAA violation, regardless of whether the vendor \'stores\' the data permanently.', wrong: '❌ Incorrect. The moment PHI is transmitted to an AI service, that service is functioning as a Business Associate. A BAA must be in place before processing occurs. Neither transient storage nor absence of third-party sharing changes this requirement.' }}
+};
+
+function answerM1(choice) {
+  answerQuiz('m1', choice, 2);
+}
+
+function answerQuiz(moduleId, choice, correctIdx) {
+  if (state.quizScores[moduleId + '_answered']) return;
+  state.quizScores[moduleId + '_answered'] = true;
+
+  const options = document.querySelectorAll('#' + moduleId + '-options .quiz-option');
+  const feedback = document.getElementById(moduleId + '-feedback');
+  const qa = quizAnswers[moduleId];
+  const correct = qa.correct;
+
+  state.totalQuestions++;
+  const isCorrect = choice === correct;
+  if (isCorrect) state.correctAnswers++;
+
+  options.forEach((opt, idx) => {
+    opt.classList.add('disabled');
+    if (idx === correct) opt.classList.add('correct');
+    else if (idx === choice && !isCorrect) opt.classList.add('wrong');
+  });
+
+  feedback.textContent = isCorrect ? qa.feedback.correct : qa.feedback.wrong;
+  feedback.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  updateProgress();
+}
+
+// ============================================================
+// ACCORDION
+// ============================================================
+function toggleAccordion(el) {
+  el.classList.toggle('open');
+}
+
+// ============================================================
+// SCENARIOS
+// ============================================================
+const scenarios = [
+  {
+    tag: 'SCENARIO 1 — Privacy Rule',
+    text: 'A nurse at City General Hospital receives a call from a person claiming to be the patient\'s spouse. They ask for the patient\'s current diagnosis and treatment plan. The patient has not filed a HIPAA authorization listing this individual. What should the nurse do?',
+    choices: [
+      { text: 'Share the information — spouses have automatic access to PHI', correct: false },
+      { text: 'Verify the patient can have visitors, then use professional judgment to share if clearly in the patient\'s best interest — document the decision', correct: true },
+      { text: 'Refuse all information until a written authorization is on file', correct: false },
+      { text: 'Transfer the call to the physician to decide', correct: false }
+    ],
+    explanation: '✅ HIPAA allows CEs to disclose PHI to family members involved in care using professional judgment when it is in the patient\'s best interest and the patient has not objected. Simply refusing all information is overly restrictive and not required by HIPAA. Complete documentation is essential.'
+  },
+  {
+    tag: 'SCENARIO 2 — Security Rule',
+    text: 'An employee works remotely and accesses the EHR via a personal laptop over home WiFi. The laptop has no MDM, no disk encryption, and uses the employee\'s personal Google account to save session notes. Which violations exist?',
+    choices: [
+      { text: 'No violation — remote work is common and expected', correct: false },
+      { text: 'Only a policy violation, not a HIPAA violation', correct: false },
+      { text: 'Multiple Security Rule violations: no device encryption, no access controls, unauthorized third-party (Google) receiving ePHI without a BAA', correct: true },
+      { text: 'Violation only if the employee actually loses the laptop', correct: false }
+    ],
+    explanation: '✅ Multiple Security Rule violations exist simultaneously: (1) Failure to implement device encryption (addressable safeguard), (2) Lack of access controls/MDM on endpoint device, (3) Transmitting ePHI to Google without a BAA is an impermissible disclosure. The threat is real and present — a breach doesn\'t need to occur to constitute a violation.'
+  },
+  {
+    tag: 'SCENARIO 3 — Breach Notification',
+    text: 'A hospital\'s billing vendor accidentally sends 250 patient EOBs (explanation of benefits, containing PHI) to the wrong address. They discover this on June 1st. The misaddressed envelopes are returned unopened by the post office. Is this a reportable breach?',
+    choices: [
+      { text: 'Yes — any impermissible disclosure is automatically reportable', correct: false },
+      { text: 'No — apply the 4-factor risk assessment. The returned unopened envelopes suggest very low probability of compromise; this likely qualifies for the breach exclusion', correct: true },
+      { text: 'Yes, but only to HHS — not to affected individuals', correct: false },
+      { text: 'The billing vendor (BA) has no notification obligation — only the hospital (CE)', correct: false }
+    ],
+    explanation: '✅ This requires a 4-factor assessment. Factor 3 (actual acquisition/viewing) is critical here — the envelopes were returned unopened. If the CE can document that the PHI was not actually accessed, this likely meets the exception for low probability of compromise. The BA must still notify the CE so the CE can make the breach determination. Documentation is everything.'
+  },
+  {
+    tag: 'SCENARIO 4 — AI & PHI',
+    text: 'A healthcare analytics startup wants to use a large language model API to analyze de-identified patient records (Safe Harbor method applied) to identify treatment patterns. The output will be aggregate statistics only, never including any PHI. Do they need a BAA with the LLM API provider?',
+    choices: [
+      { text: 'Yes — any use of AI in healthcare requires a BAA', correct: false },
+      { text: 'No — properly de-identified data is no longer PHI; HIPAA rules do not apply to it', correct: true },
+      { text: 'Yes — the LLM might be able to re-identify the patients from context', correct: false },
+      { text: 'Only needed if the output contains patient-specific information', correct: false }
+    ],
+    explanation: '✅ Correct. Under Safe Harbor de-identification, data that has had all 18 identifiers removed and where the CE has no actual knowledge of re-identification risk is no longer PHI. HIPAA does not regulate de-identified data. No BAA is required for the LLM provider in this scenario. However, the de-identification process itself must be documented and verified — and re-identification risk should be continuously assessed.'
+  },
+  {
+    tag: 'SCENARIO 5 — Access Control',
+    text: 'A hospital discovers through audit logs that a radiologist has been accessing obstetrics records that are not related to any radiology order or referral. When questioned, she says she is "just curious" about outcomes. What is the appropriate compliance response?',
+    choices: [
+      { text: 'Issue a verbal warning — this is a minor policy infraction', correct: false },
+      { text: 'This is a minimum necessary violation and potentially a criminal HIPAA violation. Conduct formal investigation, implement sanctions per sanctions policy, assess breach risk, and report to OCR if breach criteria are met', correct: true },
+      { text: 'Revoke EHR access immediately — no investigation needed', correct: false },
+      { text: 'No action needed — employees have a right to review all records in their facility', correct: false }
+    ],
+    explanation: '✅ Curiosity-based access is a HIPAA violation (Minimum Necessary Standard) and may qualify as criminal "knowingly" obtaining PHI. Required steps: (1) Follow the workforce sanctions policy, (2) Conduct a 4-factor breach risk assessment for all records accessed, (3) Notify affected patients if breach criteria met, (4) Report to HHS. Failure to sanction appropriately is itself a compliance gap OCR looks for.'
+  }
+];
+
+function renderScenarios() {
+  const container = document.getElementById('scenario-container');
+  container.innerHTML = '';
+  scenarios.forEach((sc, idx) => {
+    const div = document.createElement('div');
+    div.className = 'scenario-box';
+    div.id = 'sc-' + idx;
+
+    let choicesHTML = '<div class="scenario-choices" id="sc-choices-' + idx + '">';
+    sc.choices.forEach((ch, ci) => {
+      choicesHTML += `<button class="scenario-btn" onclick="answerScenario(${idx}, ${ci})">${ch.text}</button>`;
+    });
+    choicesHTML += '</div>';
+
+    div.innerHTML = `
+      <div class="scenario-tag">${sc.tag}</div>
+      <div class="scenario-text">${sc.text}</div>
+      ${choicesHTML}
+      <div class="quiz-feedback" id="sc-feedback-${idx}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerScenario(scIdx, choiceIdx) {
+  if (state['sc_answered_' + scIdx]) return;
+  state['sc_answered_' + scIdx] = true;
+  state.scenariosDone++;
+
+  const sc = scenarios[scIdx];
+  const buttons = document.querySelectorAll('#sc-choices-' + scIdx + ' .scenario-btn');
+  const feedback = document.getElementById('sc-feedback-' + scIdx);
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (sc.choices[idx].correct) btn.classList.add('correct-pick');
+    else if (idx === choiceIdx && !sc.choices[idx].correct) btn.classList.add('wrong-pick');
+  });
+
+  feedback.textContent = sc.explanation;
+  feedback.className = 'quiz-feedback show ' + (sc.choices[choiceIdx].correct ? 'correct' : 'wrong');
+}
+
+// ============================================================
+// GLOSSARY
+// ============================================================
+const glossaryTerms = [
+  { term: 'PHI', def: 'Protected Health Information — any individually identifiable health information held or transmitted by a covered entity or BA, in any form.', tag: 'Core' },
+  { term: 'ePHI', def: 'Electronic Protected Health Information — PHI that is stored, created, received, or transmitted electronically.', tag: 'Core' },
+  { term: 'Covered Entity (CE)', def: 'Health care providers, health plans, and health care clearinghouses that transmit PHI electronically in connection with certain transactions.', tag: 'Core' },
+  { term: 'Business Associate (BA)', def: 'A person or entity that performs functions or activities involving PHI on behalf of, or provides certain services to, a covered entity.', tag: 'Core' },
+  { term: 'BAA', def: 'Business Associate Agreement — a contract between a CE and BA that outlines how the BA will protect PHI and comply with HIPAA.', tag: 'Contract' },
+  { term: 'TPO', def: 'Treatment, Payment, and Operations — the three primary purposes for which PHI may be used or disclosed without patient authorization.', tag: 'Privacy Rule' },
+  { term: 'Minimum Necessary', def: 'The standard requiring covered entities to make reasonable efforts to limit PHI access, use, and disclosure to the minimum needed to accomplish the intended purpose.', tag: 'Privacy Rule' },
+  { term: 'NPP', def: 'Notice of Privacy Practices — a document CEs must provide to patients explaining how their PHI may be used and their rights regarding that information.', tag: 'Privacy Rule' },
+  { term: 'Authorization', def: 'A specific, documented permission from an individual for use or disclosure of PHI that is not permitted by the Privacy Rule without consent.', tag: 'Privacy Rule' },
+  { term: 'De-identification', def: 'The process of removing identifiers from PHI so that data is no longer considered PHI and is not subject to HIPAA restrictions.', tag: 'Privacy Rule' },
+  { term: 'Safe Harbor', def: 'One of two de-identification methods — removal of all 18 specified identifiers with no actual knowledge that remaining data could identify an individual.', tag: 'Privacy Rule' },
+  { term: 'Expert Determination', def: 'A de-identification method where a qualified statistician certifies that the risk of identifying an individual is very small.', tag: 'Privacy Rule' },
+  { term: 'Right of Access', def: 'A patient\'s right to obtain copies of their own PHI from a CE within 30 days of the request (extendable by 30 days).', tag: 'Patient Rights' },
+  { term: 'Right to Amend', def: 'A patient\'s right to request corrections or additions to their PHI. The CE may deny if the record is accurate and complete.', tag: 'Patient Rights' },
+  { term: 'Accounting of Disclosures', def: 'A patient\'s right to receive a list of disclosures of their PHI made for purposes other than TPO, for up to 6 years prior.', tag: 'Patient Rights' },
+  { term: 'Risk Analysis', def: 'A required Security Rule process to identify and assess threats and vulnerabilities to ePHI, forming the foundation of a security management program.', tag: 'Security Rule' },
+  { term: 'Risk Management', def: 'Implementing security measures to reduce identified risks to ePHI to a reasonable and appropriate level.', tag: 'Security Rule' },
+  { term: 'Administrative Safeguards', def: 'Policies and procedures designed to clearly show how covered entities comply with HIPAA. They are the largest category of Security Rule requirements.', tag: 'Security Rule' },
+  { term: 'Physical Safeguards', def: 'Physical measures, policies, and procedures to protect electronic information systems and related buildings from unauthorized access.', tag: 'Security Rule' },
+  { term: 'Technical Safeguards', def: 'Technology and related policies that protect ePHI and control access to it (encryption, access controls, audit controls, etc.).', tag: 'Security Rule' },
+  { term: 'Required Specification', def: 'A Security Rule implementation specification that must be implemented — no flexibility. Examples: unique user ID, emergency access procedure.', tag: 'Security Rule' },
+  { term: 'Addressable Specification', def: 'A Security Rule specification where a CE must assess whether the measure is reasonable and appropriate. If not, must document and implement an equivalent alternative.', tag: 'Security Rule' },
+  { term: 'Breach', def: 'An impermissible use or disclosure of PHI that compromises privacy or security, presumed reportable unless the 4-factor risk assessment shows low probability of harm.', tag: 'Breach' },
+  { term: '4-Factor Risk Assessment', def: 'The analysis used to determine if an impermissible disclosure is a breach: (1) nature/extent of PHI, (2) who accessed it, (3) whether it was actually acquired/viewed, (4) extent of mitigation.', tag: 'Breach' },
+  { term: 'Wall of Shame', def: 'Informal name for HHS\'s public list of breaches affecting 500 or more individuals, updated regularly on the HHS website.', tag: 'Breach' },
+  { term: 'OCR', def: 'Office for Civil Rights — the division of HHS responsible for enforcing HIPAA privacy and security rules and investigating complaints and breaches.', tag: 'Enforcement' },
+  { term: 'Civil Monetary Penalty (CMP)', def: 'Financial penalties imposed by OCR for HIPAA violations, ranging from $100 to $50,000 per violation with annual caps based on culpability tier.', tag: 'Enforcement' },
+  { term: 'Corrective Action Plan (CAP)', def: 'A remediation agreement with OCR outlining specific steps an entity must take to come into compliance, often paired with a resolution agreement.', tag: 'Enforcement' },
+  { term: 'Willful Neglect', def: 'Conscious, intentional failure or reckless indifference to the obligation to comply with HIPAA. Triggers the highest penalty tiers.', tag: 'Enforcement' },
+  { term: 'HITECH Act', def: 'Health Information Technology for Economic and Clinical Health Act (2009) — strengthened HIPAA, added breach notification requirements, increased penalties, and promoted electronic health records.', tag: 'Legislation' },
+  { term: 'Omnibus Rule', def: 'The 2013 final rule that significantly expanded HIPAA, extending obligations to Business Associates and subcontractors, updating the breach standard, and strengthening individual rights.', tag: 'Legislation' },
+  { term: '21st Century Cures Act', def: 'Federal law (2016) that, among other things, established the Information Blocking Rule prohibiting interference with access and exchange of Electronic Health Information.', tag: 'Legislation' },
+  { term: 'CMIA', def: 'California Confidentiality of Medical Information Act — a state law providing additional health data privacy protections, sometimes broader than HIPAA.', tag: 'State Law' },
+  { term: 'EHI', def: 'Electronic Health Information — as defined under the 21st Century Cures Act, a broader category than ePHI, covering all information in electronic health records.', tag: 'Informatics' },
+  { term: 'SaMD', def: 'Software as a Medical Device — FDA regulatory category for software that performs medical functions. AI diagnostic tools may require SaMD clearance.', tag: 'AI & Technology' },
+  { term: 'Federated Learning', def: 'A machine learning approach where the model is trained across decentralized devices or servers holding local data samples, without exchanging raw data — a privacy-preserving technique for AI development.', tag: 'AI & Technology' },
+  { term: 'LLM', def: 'Large Language Model — a type of AI trained on vast text data capable of generating, summarizing, and analyzing text. LLMs that process PHI are subject to HIPAA BA requirements.', tag: 'AI & Technology' },
+  { term: 'De-identified Data', def: 'Health information from which all 18 specified identifiers have been removed (Safe Harbor) or a statistician has certified re-identification risk is very small. Not subject to HIPAA.', tag: 'Privacy Rule' },
+  { term: 'Subcontractor', def: 'A person who acts as a business associate to another business associate. Under the Omnibus Rule, subcontractors are directly liable under HIPAA.', tag: 'Core' },
+  { term: 'Workforce', def: 'Under HIPAA, employees, volunteers, trainees, and other persons whose conduct in the performance of work for a CE or BA is under the direct control of that entity.', tag: 'Core' },
+  { term: 'Incidental Disclosure', def: 'A disclosure that cannot be reasonably prevented, is limited in nature, and occurs as a result of a permitted use or disclosure (e.g., a patient overhearing staff discussing care). Not a violation if minimum necessary was applied.', tag: 'Privacy Rule' },
+  { term: 'Information Blocking', def: 'Any practice that interferes with access, exchange, or use of Electronic Health Information. Prohibited under the 21st Century Cures Act with penalties up to $1M per violation for developers.', tag: 'Legislation' },
+  { term: 'Audit Controls', def: 'A required technical safeguard — hardware, software, and procedural mechanisms to record and examine activity in information systems containing ePHI.', tag: 'Security Rule' },
+  { term: 'Designated Record Set', def: 'The specific set of records (medical, billing, enrollment records) from which a patient has a right of access under HIPAA. The access right applies to DRS records only.', tag: 'Privacy Rule' },
+  { term: 'Treatment', def: 'Under HIPAA, provision, coordination, or management of health care and related services among health care providers for an individual.', tag: 'TPO' },
+  { term: 'Payment', def: 'Under HIPAA, activities to obtain or provide reimbursement for health care, including billing, claims management, and payment determinations.', tag: 'TPO' },
+  { term: 'Operations', def: 'Under HIPAA, administrative, financial, legal, and quality improvement activities of a CE necessary to run the business, including audits, training, and compliance activities.', tag: 'TPO' }
+];
+
+function renderGlossary(filter = '') {
+  const grid = document.getElementById('glossary-grid');
+  const lf = filter.toLowerCase();
+  const filtered = glossaryTerms.filter(t =>
+    t.term.toLowerCase().includes(lf) ||
+    t.def.toLowerCase().includes(lf) ||
+    t.tag.toLowerCase().includes(lf)
+  );
+  grid.innerHTML = filtered.map(t => `
+    <div class="glossary-entry">
+      <div class="glossary-term">${t.term}</div>
+      <div class="glossary-def">${t.def}</div>
+      <span class="glossary-tag">${t.tag}</span>
+    </div>
+  `).join('');
+}
+
+function filterGlossary(val) {
+  renderGlossary(val);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderScenarios();
+renderGlossary();
+</script>
+</body>
+</html>
