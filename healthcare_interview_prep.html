@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Compliance — Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e1117;
+  --ink2: #1c2333;
+  --ink3: #263044;
+  --paper: #f7f4ef;
+  --paper2: #ede9e2;
+  --paper3: #e2ddd4;
+  --rule: #d4cfc6;
+  --rule2: rgba(14,17,23,0.08);
+  --gold: #b8860b;
+  --gold2: #d4a017;
+  --gold-light: #fdf3d7;
+  --teal: #0d6e6e;
+  --teal-light: #e0f2f1;
+  --crimson: #8b1a1a;
+  --crimson-light: #fdf0f0;
+  --slate: #3d4f6b;
+  --slate-light: #eef1f6;
+  --sage: #2d5a3d;
+  --sage-light: #edf5ef;
+  --text: #0e1117;
+  --text2: #3d4a5c;
+  --text3: #6b7a8d;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow2: 0 2px 8px rgba(0,0,0,0.1), 0 8px 32px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* subtle paper texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* LAYOUT */
+.shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ---- SIDEBAR ---- */
+.sidebar {
+  width: 300px;
+  min-width: 300px;
+  background: var(--ink);
+  color: #e8e0d4;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sid-brand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.sid-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 6px;
+}
+
+.brand-square {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: #f0e8d8;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: #6b7a8d;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+}
+
+/* ROLE SELECTOR */
+.sid-roles { padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.sid-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: #5a6475; margin-bottom: 10px; }
+
+.role-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 3px;
+  transition: background 0.15s;
+  font-size: 12px;
+  color: #9aa3b0;
+}
+
+.role-chip:hover { background: rgba(255,255,255,0.05); color: #d4cfc6; }
+.role-chip.active { background: rgba(184,134,11,0.15); border-left: 2px solid var(--gold); color: var(--gold2); padding-left: 10px; }
+.role-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* CATEGORIES */
+.sid-cats { padding: 16px 20px; flex: 1; }
+
+.cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  color: #9aa3b0;
+  text-align: left;
+  transition: all 0.15s;
+  margin-bottom: 2px;
+}
+
+.cat-btn:hover { background: rgba(255,255,255,0.04); color: #d4cfc6; }
+.cat-btn.active { background: rgba(255,255,255,0.06); color: #e8e0d4; }
+
+.cat-icon { width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.cat-count { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #4a5568; }
+
+/* STATS */
+.sid-stats { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.07); }
+.stats-row { display: flex; gap: 8px; }
+.stat-box { flex: 1; background: rgba(255,255,255,0.04); border-radius: 4px; padding: 10px 8px; text-align: center; }
+.stat-n { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 500; color: var(--gold2); }
+.stat-l { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: #5a6475; margin-top: 2px; }
+
+/* ---- MAIN ---- */
+.main { flex: 1; display: flex; flex-direction: column; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--text);
+  flex: 1;
+}
+
+.topbar-title span { color: var(--gold); font-style: italic; }
+
+.mode-btn {
+  padding: 6px 14px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.mode-btn:hover { border-color: var(--gold); color: var(--gold); }
+.mode-btn.active { background: var(--ink); color: var(--gold2); border-color: var(--ink); }
+
+.shuffle-btn {
+  padding: 6px 14px;
+  background: var(--gold);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+.shuffle-btn:hover { opacity: 0.85; }
+
+/* CONTENT */
+.content { flex: 1; padding: 32px 36px; max-width: 820px; }
+
+/* QUESTION CARD */
+.q-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  overflow: hidden;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-header {
+  padding: 16px 22px 14px;
+  border-bottom: 1px solid var(--rule2);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.q-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text3);
+  padding-top: 2px;
+  flex-shrink: 0;
+  min-width: 32px;
+}
+
+.q-meta { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; align-items: center; }
+
+.q-badge {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.badge-hipaa { background: var(--slate-light); color: var(--slate); }
+.badge-privacy { background: var(--teal-light); color: var(--teal); }
+.badge-security { background: var(--slate-light); color: #2d3b55; }
+.badge-ai { background: #f0e8ff; color: #5b21b6; }
+.badge-scenario { background: var(--crimson-light); color: var(--crimson); }
+.badge-governance { background: var(--sage-light); color: var(--sage); }
+.badge-breach { background: #fff3e0; color: #c15c00; }
+.badge-enforcement { background: var(--crimson-light); color: var(--crimson); }
+.badge-behavioral { background: #fce4ec; color: #880e4f; }
+
+.diff-pip { display: flex; gap: 3px; margin-left: auto; }
+.pip { width: 6px; height: 6px; border-radius: 1px; }
+.pip.filled.easy { background: var(--sage); }
+.pip.filled.medium { background: var(--gold); }
+.pip.filled.hard { background: var(--crimson); }
+.pip.empty { background: var(--rule); }
+
+.q-body { padding: 18px 22px; }
+
+.q-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.scenario-box {
+  background: #fafaf8;
+  border-left: 3px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+.scenario-box strong { color: var(--text); }
+
+/* ANSWER AREA */
+.answer-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  resize: vertical;
+  background: var(--paper);
+  transition: border-color 0.15s;
+  line-height: 1.6;
+}
+.answer-area:focus { outline: none; border-color: var(--gold); background: #fff; }
+.answer-area::placeholder { color: var(--text3); font-style: italic; }
+
+.q-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.btn-eval {
+  padding: 8px 20px;
+  background: var(--ink);
+  color: var(--gold2);
+  border: none;
+  border-radius: 3px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-eval:hover { opacity: 0.85; }
+.btn-eval:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-hint {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.btn-hint:hover { border-color: var(--teal); color: var(--teal); }
+
+.btn-model {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.btn-model:hover { border-color: var(--slate); color: var(--slate); }
+
+.timer-display {
+  margin-left: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--text3);
+  background: var(--paper2);
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+}
+.timer-display.warning { color: var(--crimson); border-color: var(--crimson); background: var(--crimson-light); }
+
+/* FEEDBACK PANEL */
+.feedback-panel {
+  margin-top: 14px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: none;
+  animation: slideUp 0.2s ease;
+}
+.feedback-panel.show { display: block; }
+
+.fb-header {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-score-bar {
+  height: 3px;
+  background: var(--rule);
+  margin-bottom: 12px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fb-score-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
+
+.fb-body {
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text2);
+}
+
+.fb-body h4 {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 12px 0 6px;
+  color: var(--text);
+}
+
+.fb-body p { margin-bottom: 8px; }
+
+.fb-body ul { padding-left: 18px; }
+.fb-body ul li { margin-bottom: 5px; }
+
+.fb-ai { background: #fff; border: 1px solid var(--rule); }
+.fb-ai .fb-header { background: var(--ink); color: var(--gold2); }
+
+.fb-model { background: var(--sage-light); border: 1px solid #b8d4c0; }
+.fb-model .fb-header { background: var(--sage); color: #e8f5ec; }
+
+.fb-hint { background: var(--gold-light); border: 1px solid #e8cc7a; }
+.fb-hint .fb-header { background: var(--gold); color: #fff; }
+
+/* LOADING DOTS */
+.dots { display: inline-flex; gap: 4px; align-items: center; }
+.dots span {
+  width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+  animation: bounce 1.2s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* PROGRESS BAR */
+.progress-strip {
+  height: 2px;
+  background: var(--rule);
+  position: fixed;
+  top: 0;
+  left: 300px;
+  right: 0;
+  z-index: 100;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+/* EMPTY STATE */
+.empty-state {
+  text-align: center;
+  padding: 60px 32px;
+  color: var(--text3);
+}
+.empty-state h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 10px; color: var(--text2); }
+.empty-state p { font-size: 14px; }
+
+/* WELCOME SCREEN */
+.welcome {
+  max-width: 640px;
+  padding: 40px 0;
+}
+.welcome h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.welcome h1 em { color: var(--gold); font-style: italic; }
+.welcome p { font-size: 15px; color: var(--text2); margin-bottom: 24px; line-height: 1.7; }
+
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.feature-card {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.feature-card .fc-icon { font-size: 20px; margin-bottom: 8px; }
+.feature-card .fc-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.feature-card .fc-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+.start-btn {
+  padding: 12px 32px;
+  background: var(--ink);
+  color: var(--gold2);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  letter-spacing: 0.03em;
+}
+.start-btn:hover { opacity: 0.85; }
+
+/* FILTER BAR */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.filter-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text2);
+  transition: all 0.15s;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+.filter-pill:hover { border-color: var(--gold); color: var(--gold); }
+.filter-pill.active { background: var(--ink); color: var(--gold2); border-color: var(--ink); }
+
+/* SECTION HEADER */
+.section-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.section-hd h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--text);
+}
+.section-hd .q-count {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* SELF RATE BUTTONS */
+.self-rate { display: flex; gap: 8px; margin-top: 12px; }
+.sr-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sr-btn:hover { border-color: currentColor; }
+.sr-btn.poor { color: var(--crimson); }
+.sr-btn.poor:hover { background: var(--crimson-light); }
+.sr-btn.ok { color: var(--gold); }
+.sr-btn.ok:hover { background: var(--gold-light); }
+.sr-btn.great { color: var(--sage); }
+.sr-btn.great:hover { background: var(--sage-light); }
+.sr-btn.selected { font-weight: 600; }
+.sr-btn.selected.poor { background: var(--crimson-light); border-color: var(--crimson); }
+.sr-btn.selected.ok { background: var(--gold-light); border-color: var(--gold); }
+.sr-btn.selected.great { background: var(--sage-light); border-color: var(--sage); }
+
+/* SCROLLBAR */
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="progress-strip"><div class="progress-fill" id="prog-fill"></div></div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sid-brand">
+      <div class="sid-brand-mark">
+        <div class="brand-square">Hc</div>
+        <div>
+          <div class="brand-name">CompliancePrep</div>
+          <div class="brand-sub">Interview Simulator</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sid-roles">
+      <div class="sid-label">Target Role</div>
+      <div class="role-chip active" onclick="setRole('all', this)"><div class="role-dot"></div>All Roles</div>
+      <div class="role-chip" onclick="setRole('governance', this)"><div class="role-dot"></div>Data Governance Analyst</div>
+      <div class="role-chip" onclick="setRole('compliance', this)"><div class="role-dot"></div>Compliance Officer</div>
+      <div class="role-chip" onclick="setRole('privacy', this)"><div class="role-dot"></div>Privacy Officer</div>
+      <div class="role-chip" onclick="setRole('security', this)"><div class="role-dot"></div>Security Analyst</div>
+      <div class="role-chip" onclick="setRole('analyst', this)"><div class="role-dot"></div>Health Data Analyst</div>
+      <div class="role-chip" onclick="setRole('manager', this)"><div class="role-dot"></div>Compliance Manager</div>
+    </div>
+
+    <div class="sid-cats">
+      <div class="sid-label">Category</div>
+      <button class="cat-btn active" onclick="setCategory('all', this)">
+        <div class="cat-icon" style="background:#f0ebe3">📋</div>
+        All Questions
+        <span class="cat-count" id="cnt-all">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('hipaa', this)">
+        <div class="cat-icon" style="background:#eef1f6">📜</div>
+        HIPAA Core
+        <span class="cat-count" id="cnt-hipaa">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('privacy', this)">
+        <div class="cat-icon" style="background:#e0f2f1">🔏</div>
+        Privacy Rule
+        <span class="cat-count" id="cnt-privacy">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('security', this)">
+        <div class="cat-icon" style="background:#eef1f6">🛡️</div>
+        Security Rule
+        <span class="cat-count" id="cnt-security">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('breach', this)">
+        <div class="cat-icon" style="background:#fff3e0">🔔</div>
+        Breach & Incident
+        <span class="cat-count" id="cnt-breach">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('ai', this)">
+        <div class="cat-icon" style="background:#f0e8ff">🤖</div>
+        AI & HIPAA
+        <span class="cat-count" id="cnt-ai">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('governance', this)">
+        <div class="cat-icon" style="background:#edf5ef">🏛️</div>
+        Data Governance
+        <span class="cat-count" id="cnt-governance">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('scenario', this)">
+        <div class="cat-icon" style="background:#fdf0f0">🎯</div>
+        Scenario-Based
+        <span class="cat-count" id="cnt-scenario">0</span>
+      </button>
+      <button class="cat-btn" onclick="setCategory('behavioral', this)">
+        <div class="cat-icon" style="background:#fce4ec">💬</div>
+        Behavioral
+        <span class="cat-count" id="cnt-behavioral">0</span>
+      </button>
+    </div>
+
+    <div class="sid-stats">
+      <div class="sid-label">Session Stats</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-n" id="s-attempted">0</div><div class="stat-l">Attempted</div></div>
+        <div class="stat-box"><div class="stat-n" id="s-great">0</div><div class="stat-l">Strong</div></div>
+        <div class="stat-box"><div class="stat-n" id="s-flagged">0</div><div class="stat-l">Review</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">
+        Interview Prep — <span>All Roles</span>
+      </div>
+      <button class="mode-btn" id="mode-study" onclick="setMode('study')">Study Mode</button>
+      <button class="mode-btn active" id="mode-practice" onclick="setMode('practice')">Practice Mode</button>
+      <button class="mode-btn" id="mode-timed" onclick="setMode('timed')">⏱ Timed Mode</button>
+      <button class="shuffle-btn" onclick="shuffleQuestions()">⟳ Shuffle</button>
+    </div>
+
+    <div class="content" id="main-content">
+      <!-- rendered by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ================================================================
+// QUESTION BANK
+// ================================================================
+const ALL_QUESTIONS = [
+  // ── HIPAA CORE ──────────────────────────────────────────────
+  {
+    id: 1, category: 'hipaa', tags: ['hipaa'], roles: ['all','compliance','governance','privacy','security','analyst','manager'],
+    difficulty: 'easy', type: 'knowledge',
+    question: "Explain the difference between a Covered Entity and a Business Associate under HIPAA. Give a real-world example of each.",
+    hint: "Think about who is directly providing healthcare and who is a third-party vendor supporting them.",
+    modelAnswer: `A Covered Entity (CE) is any organization that directly transmits PHI electronically in connection with healthcare transactions — examples include hospitals, physicians, health insurance companies, and pharmacy chains. 
+
+A Business Associate (BA) is a third party that performs functions on behalf of a CE that require access to PHI — examples include cloud EHR vendors, medical billing companies, data analytics firms, and legal counsel that reviews patient records.
+
+The key distinction is direct vs. supporting role. Under the 2013 Omnibus Rule, BAs are directly liable under HIPAA and must sign a Business Associate Agreement (BAA) before accessing any PHI. Subcontractors of BAs are also BAs and need their own BAAs.`,
+    keyPoints: ["CEs directly provide/administer healthcare", "BAs support CEs and touch PHI", "BAA required before any PHI access", "Omnibus Rule extended direct liability to BAs"]
+  },
+  {
+    id: 2, category: 'hipaa', tags: ['hipaa'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "Walk me through the five titles of HIPAA and which are most relevant to a data governance role.",
+    hint: "Title I = portability, Title II = administrative simplification and where most compliance work lives.",
+    modelAnswer: `HIPAA has five titles: Title I (Insurance Portability — protects coverage when changing jobs), Title II (Administrative Simplification — contains the Privacy, Security, Transaction/Code Set, and Identifier Rules; this is where 95% of compliance work lives), Title III (Tax Provisions), Title IV (Application and Enforcement of Group Health Plan Requirements), and Title V (Revenue Offsets).
+
+For data governance, Title II is paramount — specifically the Privacy Rule (45 CFR Part 164 Subpart E), the Security Rule (Subpart C), and the Breach Notification Rule. The Transactions Rule also matters for data standards and interoperability work. Titles I, III-V are largely irrelevant to day-to-day data governance.`,
+    keyPoints: ["Title II is the data governance focus", "Privacy Rule, Security Rule, Breach Rule all under Title II", "Transactions Rule affects data standards", "HITECH (2009) and Omnibus Rule (2013) significantly expanded Title II"]
+  },
+  {
+    id: 3, category: 'hipaa', tags: ['hipaa'], roles: ['all','compliance','governance','privacy'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "How does the Minimum Necessary Standard apply differently to treatment providers vs. non-treatment staff? Where are the boundaries?",
+    hint: "Treatment providers have broader access rights than administrative or operational staff.",
+    modelAnswer: `Treatment providers — physicians, nurses, directly treating clinicians — are generally exempt from the minimum necessary standard for treatment purposes. They need access to the full record to provide care safely.
+
+Non-treatment workforce (billing staff, HR, admin, IT, quality analysts) must apply minimum necessary: access only the PHI fields required for their specific job function. For example, a billing coder needs diagnosis codes and procedure codes, not the full clinical narrative.
+
+The CE must define role-based access categories, implement technical controls (role-based access control in the EHR), and train staff on these limits. Routine disclosures need pre-defined policies; non-routine disclosures require case-by-case review. This is a primary area of OCR scrutiny — workforce access logs showing employees accessing records outside their care relationship is one of the most common violation patterns.`,
+    keyPoints: ["Treatment providers exempt for care purposes", "Non-treatment staff must apply minimum necessary", "Role-based access control is the technical implementation", "Access log auditing is essential to enforcement"]
+  },
+
+  // ── PRIVACY RULE ────────────────────────────────────────────
+  {
+    id: 4, category: 'privacy', tags: ['privacy'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "A patient requests their medical records under the HIPAA Right of Access. Walk me through the complete process your organization should follow, including timelines and permissible fees.",
+    hint: "OCR has been aggressively enforcing access rights — know the 30-day rule, extension, and the 2020 fee guidance.",
+    modelAnswer: `Upon receiving a valid access request: (1) Verify patient identity. (2) Acknowledge receipt (best practice). (3) Provide the records within 30 days. If unable, you may extend once by 30 additional days with written notice of the reason and expected completion date.
+
+Format: Provide records in the format requested if readily producible; if not, negotiate an acceptable alternative. Cannot require paper if the patient requests electronic.
+
+Fees: Only reasonable cost-based fees are permitted — labor for copying, supplies, postage. A flat per-page fee is acceptable in many states. OCR's 2020 guidance caps individual request fees at $6.50 for electronic records in many cases. You cannot deny access due to an unpaid balance.
+
+Exceptions: Research records with waived consent, correctional records, or records compiled for civil/criminal proceedings. Document all requests and responses. Denial must include the right to review by a licensed healthcare professional.`,
+    keyPoints: ["30-day primary, 30-day extension once", "Provide in requested format", "Fee = reasonable cost-based only", "Cannot withhold for unpaid bills", "OCR $6.50 electronic fee guidance"]
+  },
+  {
+    id: 5, category: 'privacy', tags: ['privacy'], roles: ['all','compliance','privacy'],
+    difficulty: 'medium', type: 'conceptual',
+    question: "Explain the two methods of PHI de-identification under HIPAA. When would you recommend one over the other?",
+    hint: "Safe Harbor = remove 18 identifiers. Expert Determination = statistical certification. Consider data utility vs. simplicity.",
+    modelAnswer: `Safe Harbor: Remove all 18 specified identifiers (names, geographic data smaller than state, dates other than year, etc.) AND have no actual knowledge that the remaining data could identify an individual. Simple to implement, verifiable, no statistician required. Downside: can destroy data utility, especially for rare diseases or small populations where even de-identified data can re-identify.
+
+Expert Determination: A qualified statistician certifies that the risk of identifying any individual is very small. More flexible — can retain more fields. Requires expert engagement, documentation, and cost. Better when you need richer data for research or analytics.
+
+Recommend Safe Harbor when: you have large datasets, fast turnaround is needed, or no budget for expert review. Recommend Expert Determination when: the data will be used for research publishing, shared with external parties, or when Safe Harbor would eliminate variables needed for analysis. Always document the method chosen and retain that documentation.`,
+    keyPoints: ["Safe Harbor: remove all 18 identifiers, no residual knowledge", "Expert Determination: statistician certifies low re-ID risk", "Safe Harbor = simpler but destroys more utility", "Expert Determination = more flexible but costly", "Document the method chosen"]
+  },
+  {
+    id: 6, category: 'privacy', tags: ['privacy'], roles: ['all','compliance','privacy','analyst'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "Describe the six elements required in a valid HIPAA Authorization form. What makes an authorization defective?",
+    hint: "Think: what specific PHI, who, purpose, expiration, signature, and the right to revoke.",
+    modelAnswer: `A valid authorization must contain: (1) Specific description of PHI to be used/disclosed; (2) Name of the person/entity authorized to make the disclosure; (3) Name of the person/entity receiving the disclosure; (4) Description of the purpose; (5) Expiration date or event; (6) Signature of the individual (or personal representative) and date.
+
+Must also include: A statement that the individual has the right to revoke; a statement that treatment/payment cannot be conditioned on signing (with certain exceptions); and a statement that the disclosed information may be re-disclosed and no longer protected.
+
+Defective authorization: If any required element is missing or incomplete, the form is defective and the CE cannot rely on it. Common errors include: no expiration, vague description of PHI, pre-signed blank forms, combined authorization with treatment consent improperly (compound authorization), or using a form that's expired. Using a defective authorization is a Privacy Rule violation.`,
+    keyPoints: ["6 core elements required", "Right to revoke statement mandatory", "Conditioning treatment on authorization is generally prohibited", "Missing any element = defective = cannot use"]
+  },
+
+  // ── SECURITY RULE ───────────────────────────────────────────
+  {
+    id: 7, category: 'security', tags: ['security'], roles: ['all','compliance','security','manager'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "You're leading a HIPAA Security Rule Risk Analysis for a mid-sized hospital system. Describe your methodology step by step.",
+    hint: "NIST SP 800-30 is the gold standard methodology. OCR's own guidance follows a similar structure.",
+    modelAnswer: `Step 1 — Scope: Identify all ePHI across the enterprise — systems, applications, databases, portable devices, faxes, cloud services, mobile apps. Create an ePHI inventory.
+
+Step 2 — Threat Identification: Catalog potential threats — malware, ransomware, insider threats, natural disasters, third-party vendor failures, unauthorized access. Use threat catalogues (NIST, HHS, HIPAA-specific databases).
+
+Step 3 — Vulnerability Identification: Conduct vulnerability scans, penetration testing, configuration reviews, policy gap analysis. Map vulnerabilities to systems.
+
+Step 4 — Current Controls Assessment: Document existing safeguards — firewalls, encryption, MFA, access controls, audit logging, disaster recovery. Rate effectiveness.
+
+Step 5 — Likelihood & Impact Rating: For each threat/vulnerability pair, assign likelihood (1-5) and impact (1-5) using a risk matrix. Prioritize high × high combinations.
+
+Step 6 — Risk Prioritization & Risk Management Plan: Document each risk, its rating, and the mitigation strategy. Assign owners and timelines.
+
+Step 7 — Documentation & Review: Maintain the risk analysis document; review annually and after significant operational or environmental changes. OCR will ask for this document in any enforcement action.`,
+    keyPoints: ["ePHI inventory is the first step", "Threat + vulnerability + controls assessment", "Quantify likelihood AND impact", "Document everything — OCR will want it", "Annual review minimum"]
+  },
+  {
+    id: 8, category: 'security', tags: ['security'], roles: ['all','security','compliance'],
+    difficulty: 'medium', type: 'conceptual',
+    question: "Explain the distinction between Required and Addressable specifications in the Security Rule. Give two examples of each.",
+    hint: "'Addressable' does NOT mean optional. You must assess and document.",
+    modelAnswer: `Required specifications must be implemented — no exceptions, no alternatives. Examples: (1) Unique User Identification — every user must have a unique login, no shared accounts; (2) Audit Controls — mechanisms to record and examine ePHI system activity. These apply regardless of organization size or cost.
+
+Addressable specifications must be assessed in context — is implementing the measure reasonable and appropriate given the organization's size, capabilities, and risk profile? If yes, implement it. If not, document why it's not reasonable and implement an equivalent alternative. Examples: (1) Encryption at rest — if a small clinic assesses that physical security and the cost of encryption make the risk acceptable with other controls, they must document this decision; (2) Automatic Logoff — an organization might implement a 15-minute timeout or a shorter one based on workstation location risk.
+
+The most critical point: "addressable" is NOT optional. Failure to address, assess, AND document is itself a violation. OCR finds organizations fail this frequently by simply ignoring addressable specifications rather than formally assessing them.`,
+    keyPoints: ["Required = must implement, no exceptions", "Addressable = assess, implement or document alternative", "'Addressable ≠ Optional' is a critical concept", "Document every addressable assessment decision"]
+  },
+  {
+    id: 9, category: 'security', tags: ['security'], roles: ['all','security','compliance','analyst'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "What is the HIPAA Security Rule's stance on encryption? Is it required? How would you advise an organization struggling with this?",
+    hint: "Encryption is addressable. But the 'safe harbor' for breach notification changes the calculus significantly.",
+    modelAnswer: `Under the Security Rule, encryption is classified as an Addressable specification under both Access Control (§164.312(a)(2)(iv)) and Transmission Security (§164.312(e)(2)(ii)). So technically, it is not mandatorily required.
+
+However, this misses the strategic picture. Under the Breach Notification Rule, a breach of encrypted data that meets NIST standards is not reportable — because encrypted data is "not usable, readable, or decipherable." This is the encryption safe harbor.
+
+My advice to an organization: Treat encryption as effectively required. The risk calculus is: if you don't encrypt and suffer a breach, you face mandatory notifications, OCR investigations, and reputational damage. If you encrypt and suffer a breach, you likely have no reportable event. The cost of modern encryption (especially at rest for devices and in transit via TLS) is minimal compared to the cost of a breach.
+
+For organizations with legacy systems that cannot be encrypted: document the risk assessment, compensating controls (physical security, access controls, audit logging), and a remediation roadmap. This shows good faith to OCR.`,
+    keyPoints: ["Encryption is 'Addressable' under Security Rule", "Encrypted breach data = not reportable (safe harbor)", "Practical advice: treat encryption as required", "Document risk rationale for any non-encrypted systems"]
+  },
+
+  // ── BREACH & INCIDENT ────────────────────────────────────────
+  {
+    id: 10, category: 'breach', tags: ['breach'], roles: ['all','compliance','privacy','security','manager'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "A laptop containing ePHI for 200 patients is stolen from an employee's car. Walk me through the complete breach response process.",
+    hint: "Start with discovery, then 4-factor assessment, then notification timeline. Was it encrypted?",
+    modelAnswer: `Step 1 — Contain: Remotely wipe the device if MDM is deployed. Change credentials if the device had cached credentials.
+
+Step 2 — Discovery Date: This is today. The 60-day notification clock starts now.
+
+Step 3 — 4-Factor Risk Assessment: (1) Was the data encrypted? If NIST-compliant encryption was in place, this may not be a reportable breach. (2) Nature of PHI — what was on the laptop: diagnosis codes, SSNs, mental health records? (3) Who likely has the device — opportunistic theft vs. targeted? (4) Mitigation achieved — any evidence of data access?
+
+Step 4 — Breach Determination: If unencrypted and no evidence of mitigation, presumption of breach applies.
+
+Step 5 — Notifications: Notify 200 affected individuals within 60 days (first-class mail or email). This is a small breach (<500), so report to HHS via the breach portal by January 31st of the following year. No media notification required (under 500 in any single state).
+
+Step 6 — Internal: Document the investigation, update policies (device encryption enforcement, MDM requirements), workforce training, sanction the employee per sanctions policy.
+
+Step 7 — If Business Associate involved (e.g., employee was a BA employee): BA notifies CE promptly; CE completes the notifications.`,
+    keyPoints: ["Discovery date starts 60-day clock", "4-factor assessment determines reportability", "Encrypted = safe harbor from notification", "<500 = annual HHS report, not immediate", "Document everything, update policies"]
+  },
+  {
+    id: 11, category: 'breach', tags: ['breach'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "Explain the 'presumption of breach' rule introduced by the Omnibus Rule. How does it change the burden of proof for healthcare organizations?",
+    hint: "Pre-Omnibus: you had to prove a breach occurred. Post-Omnibus: you have to prove one DIDN'T.",
+    modelAnswer: `Before the 2013 Omnibus Rule, the standard was harm-based: an impermissible disclosure was only a reportable breach if it posed a significant risk of financial, reputational, or other harm to the individual. This meant organizations could argue harm was minimal and avoid reporting.
+
+The Omnibus Rule reversed the presumption: every impermissible use or disclosure is now presumed to be a breach unless the CE or BA can demonstrate that the probability of compromise is low. This fundamentally shifts the burden of proof to the organization.
+
+Practically, this means: (1) You must investigate every impermissible disclosure, no matter how minor it appears. (2) You must apply the 4-factor risk assessment to every incident and document the analysis. (3) If you cannot prove low probability of compromise, you must report. (4) Organizations that previously relied on the harm standard to avoid notifications must now have a much more rigorous incident response process.
+
+This change significantly increased breach reports to OCR and created a need for robust incident tracking systems. As a compliance officer, you should have an incident tracking log and a standardized 4-factor assessment form used for every event.`,
+    keyPoints: ["Pre-2013: must prove harm occurred", "Post-Omnibus: must prove harm did NOT occur", "Every impermissible disclosure requires 4-factor analysis", "Robust incident tracking is now mandatory", "Failure to assess is itself a violation"]
+  },
+
+  // ── AI & HIPAA ───────────────────────────────────────────────
+  {
+    id: 12, category: 'ai', tags: ['ai','hipaa'], roles: ['all','governance','compliance','privacy','analyst','manager'],
+    difficulty: 'medium', type: 'conceptual',
+    question: "Your organization wants to use a large language model (LLM) to summarize physician notes and auto-generate coding suggestions. What HIPAA considerations would you evaluate before implementation?",
+    hint: "Think: BAA, data residency, training data use, de-identification, audit trails, and the minimum necessary principle.",
+    modelAnswer: `Before implementation, I would evaluate:
+
+1. Business Associate Agreement: The LLM vendor is a Business Associate. A HIPAA-compliant BAA must be executed before any PHI flows to the system. Verify the vendor actually offers a BAA — many consumer AI services do not.
+
+2. Data Use Restrictions: Does the vendor's BAA or Terms of Service allow them to use your organization's PHI to train or fine-tune their models? This must be explicitly prohibited.
+
+3. Data Residency & Security: Where is ePHI processed and stored? Must align with your risk analysis. Cloud infrastructure sub-contractors (AWS, Azure, GCP) must also be covered — they become sub-BAs.
+
+4. De-identification Alternative: Can the workflow be redesigned to de-identify data before sending to the LLM, with only de-identified output returned? This eliminates HIPAA exposure entirely.
+
+5. Minimum Necessary: Does the LLM need the full patient record, or just the specific note being summarized? Architect the integration to send only necessary data.
+
+6. Audit & Logging: Maintain audit logs of what PHI was sent, when, and to which system. Required under Security Rule audit controls.
+
+7. Output Validation: AI coding suggestions must be reviewed by a qualified coder — document this governance process. Erroneous codes could constitute fraudulent billing.
+
+8. Workforce Training: Staff must understand they cannot use personal/consumer AI accounts for PHI work.`,
+    keyPoints: ["BAA is non-negotiable before PHI flows to AI vendor", "Prohibit use of PHI for model training in contract", "Prefer de-identified data pipeline if feasible", "Audit logs required for all ePHI transmissions", "Validate AI outputs — human-in-the-loop for clinical decisions"]
+  },
+  {
+    id: 13, category: 'ai', tags: ['ai','hipaa'], roles: ['all','governance','compliance','privacy','manager'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "A clinical data scientist wants to train a predictive readmission model on 5 years of patient records. Describe how you would structure this from a HIPAA compliance perspective.",
+    hint: "Options include: full PHI with IRB/authorization, de-identified data, limited data set with DUA, or federated learning.",
+    modelAnswer: `There are three primary HIPAA-compliant pathways for using patient data to train AI models:
+
+Option 1 — De-identified Data (Safe Harbor or Expert Determination): Strip all 18 identifiers before training. The model is trained on data that is no longer PHI. This is the cleanest from a HIPAA standpoint but may reduce model performance if removed fields were predictive.
+
+Option 2 — Limited Data Set with Data Use Agreement (DUA): A limited data set removes direct identifiers but may retain dates, city/state/zip, and ages. A DUA must be executed with the data scientist's team (if external). Acceptable for research, public health, and healthcare operations.
+
+Option 3 — Full PHI with IRB Waiver or Authorization: If neither option above is feasible, the research must comply with the Common Rule — obtain an IRB waiver of authorization (demonstrating minimal risk, impracticality of obtaining consent, and that privacy is adequately protected) OR obtain individual patient authorizations.
+
+Option 4 — Federated Learning: Train the model locally on each site's data without centralizing PHI. The model gradients, not patient data, are shared. Strongest privacy posture but requires technical infrastructure investment.
+
+My recommendation: default to Option 1 or 2. If the model requires full PHI, pursue Option 3 with IRB oversight. Document the chosen pathway and the data governance controls in a formal data use policy.`,
+    keyPoints: ["De-identification = cleanest HIPAA path", "Limited Data Set needs a DUA", "Full PHI requires IRB waiver or patient authorization", "Federated learning = privacy-preserving emerging approach", "Document the chosen pathway and controls"]
+  },
+  {
+    id: 14, category: 'ai', tags: ['ai','hipaa'], roles: ['all','governance','compliance','manager'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "How would you build an AI governance framework for a health system that is rapidly adopting AI tools across clinical and administrative departments?",
+    hint: "Think: inventory, risk tiers, BAA process, bias auditing, and ongoing monitoring.",
+    modelAnswer: `A healthcare AI governance framework should include five pillars:
+
+1. AI Inventory & Registration: Require all departments to register AI tools before deployment. Capture: vendor name, data inputs (does it touch PHI?), purpose, BAA status, clinical vs. administrative classification, and FDA SaMD applicability.
+
+2. Risk Tiering: Assign risk tiers — High (clinical decision support, diagnostic AI touching PHI), Medium (administrative AI with PHI, RCM tools), Low (no PHI, no clinical impact). Each tier has a different review threshold.
+
+3. Legal & Compliance Review: For any PHI-touching tool: execute BAA before deployment, review Terms of Service for data use rights, assess sub-processor chains, confirm encryption standards.
+
+4. Bias & Fairness Auditing: For clinical AI, require documentation of training data demographics, validation across subpopulations, and regular performance monitoring for disparate impact.
+
+5. Ongoing Monitoring: Audit logs reviewed quarterly, BAA terms verified annually, model performance dashboards, and a process for reporting AI-related incidents (including unexpected outputs or potential data exposures).
+
+Additionally: A clear policy prohibiting staff from using non-approved AI tools (especially consumer LLMs) with PHI, and mandatory training for all staff using AI tools. Governance should be cross-functional: CISO, Privacy Officer, Legal, Clinical Leadership, and IT.`,
+    keyPoints: ["AI inventory is the foundation", "Risk tiering drives review intensity", "BAA + data use rights review for all PHI-touching tools", "Bias auditing is a clinical safety AND legal risk issue", "Ongoing monitoring — not just at deployment"]
+  },
+  {
+    id: 15, category: 'ai', tags: ['ai','hipaa'], roles: ['all','governance','compliance','analyst','privacy'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "What is the difference between a HIPAA Business Associate Agreement and an AI-specific Data Processing Agreement? Why might both be needed?",
+    hint: "BAA covers HIPAA obligations. DPA covers broader data processing rights, often required by GDPR or state law.",
+    modelAnswer: `A BAA is a HIPAA-specific contract that defines how a Business Associate may use and protect PHI — it covers permitted uses, security safeguards, breach notification obligations, and return/destruction of data at contract end. It is required by HIPAA whenever a BA receives PHI.
+
+A Data Processing Agreement (DPA) is a broader contract concept (formalized by GDPR Article 28) that covers the rights and obligations of any party processing personal data on behalf of another. It may cover: data subject rights, processing purposes, security obligations, subprocessor chains, and international data transfers.
+
+Why both: If your organization is subject to both HIPAA and state privacy laws (California CMIA, Washington My Health MY Data Act, or if the vendor also serves EU customers under GDPR), a HIPAA BAA alone is insufficient. The DPA addresses the broader personal data processing obligations beyond PHI.
+
+For AI vendors specifically: BAA covers the PHI handling. A separate DPA or AI-specific addendum should address: prohibition on using your data to train their models, data residency, explainability and audit rights, and handling of AI-generated inferences. Many health systems are now requiring AI-specific contractual addenda beyond the standard BAA.`,
+    keyPoints: ["BAA = HIPAA-specific, required for PHI", "DPA = broader personal data processing contract", "Both may be required if other privacy laws apply", "AI addendum should address model training prohibition, data residency, explainability"]
+  },
+  {
+    id: 16, category: 'ai', tags: ['ai'], roles: ['all','governance','compliance','manager'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "How does the concept of 're-identification risk' apply when a healthcare organization shares de-identified datasets with an AI company for model development?",
+    hint: "Safe Harbor de-identification can be reversed by AI. Think about auxiliary data, small populations, and rare diagnoses.",
+    modelAnswer: `Re-identification risk is the probability that a de-identified record can be linked back to a specific individual using external or auxiliary data. This is particularly acute with AI because machine learning models can identify patterns humans cannot.
+
+Key risk factors: (1) Rare conditions or diagnoses — a patient with a very unusual disease in a small geographic region can be re-identified even without direct identifiers; (2) Temporal data — sequences of dates and events can be unique per person; (3) Quasi-identifiers — combinations like age + zip + gender + diagnosis can re-identify 87%+ of U.S. residents (Latanya Sweeney's research); (4) External data linkage — AI companies may have access to social media, retail, or public health data that can be joined to your "de-identified" dataset.
+
+Mitigation strategies: Use Expert Determination (not just Safe Harbor) for datasets going to external AI partners. Add contractual prohibitions on re-identification attempts in the DPA/BAA. Consider differential privacy techniques that mathematically bound re-identification risk. For very sensitive datasets (mental health, HIV, substance use), consider federated learning instead of data sharing. Require the AI vendor to demonstrate re-identification risk assessment and data governance practices in due diligence.`,
+    keyPoints: ["AI can re-identify Safe Harbor data using auxiliary data", "Quasi-identifier combinations are dangerous", "Expert Determination > Safe Harbor for external AI partners", "Contractual prohibition on re-identification attempts", "Differential privacy and federated learning as technical controls"]
+  },
+
+  // ── DATA GOVERNANCE ──────────────────────────────────────────
+  {
+    id: 17, category: 'governance', tags: ['governance'], roles: ['all','governance','compliance','manager'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "Describe the components of a healthcare data governance program. How do you distinguish data governance from data management?",
+    hint: "Governance = policy, accountability, decision rights. Management = processes and tools to execute those decisions.",
+    modelAnswer: `Data Governance is the exercise of authority and control over data assets — it defines WHO decides, WHAT decisions they can make, and HOW those decisions are made. It includes: data ownership and stewardship structure, data policies (classification, quality, retention, access), governance committees, and accountability frameworks.
+
+Data Management is the execution of those governance decisions — the actual processes, technologies, and people that implement data standards, lineage tracking, quality controls, and metadata management.
+
+Key components of a healthcare data governance program: (1) Data Governance Council or Committee with senior representation; (2) Data Steward roles per domain (clinical, financial, operational); (3) Data Classification Policy — PHI, PII, confidential business data; (4) Data Dictionary / Business Glossary — agreed definitions for key data elements (e.g., "patient encounter," "active patient"); (5) Data Quality Standards with KPIs; (6) Data Lineage tracking — where does data originate, how is it transformed, where does it go; (7) Retention and Disposal Schedules aligned to HIPAA minimums (6-year retention for most PHI-related records); (8) Access Control policies aligned to the minimum necessary standard.`,
+    keyPoints: ["Governance = authority and decision rights", "Management = execution of those decisions", "Data stewardship structure is central", "Data classification and data dictionary are foundational", "Retention schedules must align to HIPAA 6-year minimum"]
+  },
+  {
+    id: 18, category: 'governance', tags: ['governance'], roles: ['all','governance','analyst','manager'],
+    difficulty: 'hard', type: 'conceptual',
+    question: "How do you approach building a data lineage map for PHI in a large health system with multiple EHRs, a data warehouse, analytics platforms, and third-party integrations?",
+    hint: "Think: source systems inventory, data flow mapping, transformation documentation, and tooling (Informatica, Collibra, Apache Atlas).",
+    modelAnswer: `Building PHI data lineage in a complex health system is a multi-phase initiative:
+
+Phase 1 — Asset Inventory: Catalog all systems that create, store, transmit, or process PHI — EHRs, billing systems, lab systems, imaging, data warehouse, analytics platforms, third-party integrations (clearinghouses, HIEs, analytics vendors). This directly feeds the Security Rule ePHI inventory requirement.
+
+Phase 2 — Data Flow Mapping: For each PHI data element (patient ID, diagnoses, medications, etc.), trace the journey from source to destination — HL7 feeds, ETL pipelines, API integrations. Use swimlane diagrams or lineage tools. Identify transformations: de-identification steps, aggregation, field mapping.
+
+Phase 3 — Integration Layer Documentation: For each integration endpoint, document: the data transmitted, frequency, security controls (TLS, sFTP with encryption), and whether a BAA exists for the receiving party.
+
+Phase 4 — Tooling: Enterprise tools like Collibra, Informatica EDC, Apache Atlas, or Alation can automate lineage capture from databases and ETL pipelines. In healthcare, many connections are HL7/FHIR-based — ensure your tooling handles these protocols.
+
+Phase 5 — Governance: Assign data lineage maintenance to domain data stewards. Any new system or integration must go through a formal data architecture review before deployment, with lineage documentation as a gate.
+
+The output of this work is directly useful for HIPAA risk analysis (knowing where ePHI lives), breach response (quickly identifying what data was exposed), and OCR audits.`,
+    keyPoints: ["Asset inventory is step one — feeds Security Rule ePHI inventory", "Map data flows from source to all destinations", "Document all transformations including de-identification steps", "Every external integration needs BAA verification", "Lineage maintenance must be owned by data stewards"]
+  },
+
+  // ── SCENARIO-BASED ───────────────────────────────────────────
+  {
+    id: 19, category: 'scenario', tags: ['scenario','privacy'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'hard', type: 'scenario',
+    scenario: "You are the Privacy Officer at a regional health system. A nurse practitioner (NP) reports that she accidentally faxed a patient's psychiatric evaluation to the wrong physician's office — a clinic across town with no treatment relationship with the patient. You discover this 3 days after it happened. The receiving clinic confirms they received the fax but say they shredded it immediately.",
+    question: "How do you handle this situation from a compliance standpoint? What are the key decisions you need to make and how do you document them?",
+    hint: "Apply the 4-factor risk assessment. The receiving party's claim of immediate shredding is a mitigating factor — but can you verify it?",
+    modelAnswer: `This is a classic impermissible disclosure requiring a full breach response process:
+
+Immediate Steps (Day 1): Contact the receiving clinic, confirm the destruction in writing (request a signed attestation), and preserve all evidence — the fax confirmation, the NP's report, the corrected fax log.
+
+4-Factor Risk Assessment:
+(1) Nature of PHI: Psychiatric records are sensitive. 42 CFR Part 2 substance abuse protections may apply. High sensitivity.
+(2) Who Accessed: Unauthorized clinic staff — but they claim only a receptionist briefly received it before shredding.
+(3) Whether Actually Acquired/Viewed: Unknown. The clinic's attestation that it was shredded immediately is mitigating, but unverifiable. This is the critical uncertainty.
+(4) Mitigation: The attested shredding is some mitigation but cannot eliminate the risk entirely.
+
+Breach Determination: I would lean toward treating this as a reportable breach given: the sensitivity of psychiatric records, inability to independently verify non-access, and the "presumption of breach" standard. Document the analysis and the reasoning.
+
+Notifications: Notify the patient within 60 days. This is a single-patient breach (<500), so add to the annual HHS log. No media notification needed.
+
+Internal Actions: Counsel the NP per sanctions policy (document this carefully — failure to sanction is itself a gap). Review fax procedures — require double-verification for psychiatric records. Consider whether faxing psychiatric records is appropriate at all.`,
+    keyPoints: ["Get written attestation of destruction immediately", "4-factor analysis required — document every element", "Psychiatric records = heightened sensitivity", "Presume breach unless you can prove low probability", "Sanction the employee AND fix the process"]
+  },
+  {
+    id: 20, category: 'scenario', tags: ['scenario','security'], roles: ['all','compliance','security','manager'],
+    difficulty: 'hard', type: 'scenario',
+    scenario: "It's 11 PM on a Friday. You receive an alert from your SIEM that an unusual volume of ePHI records is being downloaded from your EHR by a single user account — a physician who left the organization two weeks ago. The account was not deprovisioned. Over 15,000 patient records appear to have been accessed in the last 3 hours.",
+    question: "Describe your immediate incident response, the HIPAA implications, and what you'd tell leadership by Monday morning.",
+    hint: "This is both a Security Rule failure (access control) and a likely Breach (500+ patients = major breach). Time-sensitive.",
+    modelAnswer: `Immediate Response (Tonight):
+
+1. Isolate: Immediately terminate the session and disable the former employee's account. If you can identify the source IP, block it.
+2. Preserve Evidence: Capture all logs — SIEM alerts, EHR access logs, network traffic logs. Do not modify any systems until forensics are completed. Engage your security team or a third-party IR firm.
+3. Escalate: Page the CISO and Privacy Officer. This is a major breach scenario — 15,000 records triggers the 500+ threshold. Leadership needs to know tonight.
+4. Begin Forensics: Determine: What exactly was accessed/downloaded? Was data exfiltrated (copied out) or just accessed internally? What was the motivation?
+
+HIPAA Implications: This is likely a reportable breach. 15,000 patients ≥ 500 triggers: (1) Individual notification within 60 days of discovery; (2) HHS notification within 60 days; (3) Prominent media notice in affected states.
+
+Also a Security Rule failure: Failure to deprovision a departed employee's access is an access control violation — required specification under §164.312(a)(1). OCR may investigate this independently.
+
+Monday Briefing for Leadership: (1) What happened and discovery timeline; (2) Number of patients potentially affected and what PHI was accessed; (3) Breach determination status (likely yes — 4-factor assessment underway); (4) Notification timeline and obligations; (5) Remediation: immediate deprovisioning audit of all recently departed staff, offboarding process overhaul; (6) External legal counsel engaged; (7) Estimated cost exposure (notification, credit monitoring for patients, potential OCR investigation).`,
+    keyPoints: ["Terminate session and preserve evidence simultaneously", "15,000 = major breach — media + HHS notification required", "Failure to deprovision = Security Rule violation", "Engage legal counsel immediately — attorney-client privilege on investigation", "Audit all recently departed employees' access NOW"]
+  },
+  {
+    id: 21, category: 'scenario', tags: ['scenario','ai','governance'], roles: ['all','governance','compliance','manager'],
+    difficulty: 'hard', type: 'scenario',
+    scenario: "A department head emails you saying her team has been using ChatGPT (the free consumer version) for the past month to help draft patient care summaries. They've been copy-pasting sections of clinical notes — including patient names, diagnoses, and medications — into the chatbot to get 'better-written summaries.' The practice involves approximately 300 patients.",
+    question: "How do you respond? Is this a HIPAA breach? What do you do next?",
+    hint: "No BAA with OpenAI = impermissible disclosure. 300 patients = small breach but still reportable to HHS. Think carefully about the 4-factor assessment.",
+    modelAnswer: `Initial Assessment — Is This a Breach?
+
+Yes, this is an impermissible disclosure. ChatGPT (consumer version) is not a HIPAA-covered service, OpenAI has no BAA with this organization, and PHI (names, diagnoses, medications) was transmitted to a third party without authorization. Under the presumption of breach rule, this is a reportable breach unless the 4-factor assessment shows low probability of compromise.
+
+4-Factor Assessment:
+(1) Nature of PHI: Names + diagnoses + medications = high sensitivity.
+(2) Who received: OpenAI's systems — a commercial AI company with no HIPAA obligations. High concern.
+(3) Whether actually acquired: Likely yes — data was input into the system and may have been used for training or retained in conversation logs. OpenAI's policies (at time of entry) may have included using free-tier conversations for model improvement.
+(4) Mitigation: None possible — data was submitted and cannot be retrieved or deleted.
+
+Conclusion: This is likely a reportable breach for all 300 patients.
+
+Actions:
+- Halt the practice immediately. Written directive today.
+- Notify legal counsel and begin formal breach response.
+- Apply 4-factor assessment with documented analysis.
+- Notify 300 patients. File with HHS in annual small-breach log.
+- Sanction the team per the workforce sanctions policy.
+- Issue org-wide communication: personal/consumer AI tools are prohibited for any work involving PHI.
+- Accelerate procurement of a HIPAA-compliant AI tool with a proper BAA if the use case is legitimate and valuable.
+
+This is also a training failure — it likely wasn't malicious, but staff didn't understand HIPAA implications of consumer AI tools.`,
+    keyPoints: ["No BAA = impermissible disclosure", "Presume breach for all 300 patients", "Consumer ChatGPT may retain conversation data", "Halt, notify, sanction, then fix the process", "Org-wide AI use policy is the preventive measure"]
+  },
+  {
+    id: 22, category: 'scenario', tags: ['scenario','breach'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'medium', type: 'scenario',
+    scenario: "A patient calls and is angry. She says she saw her neighbor's prescription history printed on a paper left in the waiting room of your clinic. The neighbor is also your patient. She wants to know 'what you're going to do about it.'",
+    question: "Walk through how you handle this complaint — both the HIPAA breach analysis for the neighbor's PHI and how you manage this caller.",
+    hint: "Two separate tracks: complaint response for the caller, and breach analysis for the neighbor whose PHI was exposed.",
+    modelAnswer: `Two parallel tracks:
+
+Track 1 — Caller Management: Thank her for reporting this. Take her full complaint details. Inform her that you take privacy seriously and will investigate. Do NOT confirm whether the neighbor is a patient (that itself would be a PHI disclosure). Document the complaint with date, time, and details. Provide your contact information. If she wants to file a formal complaint, explain her right to file with OCR and provide that information.
+
+Track 2 — Breach Investigation for the Neighbor:
+Step 1: Immediately retrieve and investigate. Locate the paper in question if possible.
+Step 2: Identify the neighbor patient's record and what PHI was on the paper.
+Step 3: 4-Factor Assessment: (1) Prescription history = sensitive PHI; (2) Disclosed to: one specific patient in the waiting room (possibly only); (3) Actually viewed: likely yes — the caller saw it; (4) Mitigation: paper retrieved? Caller's retention of information? This likely meets the breach threshold.
+Step 4: Notify the affected neighbor (the one whose PHI was exposed) within 60 days. Do NOT tell them who reported it.
+Step 5: If <500: log for HHS annual report.
+Step 6: Internal — find out how prescription history was printed and left in a waiting room. Sanction responsible staff. Revise printing/document handling procedures. Waiting room printers should not be used for PHI documents.`,
+    keyPoints: ["Two tracks: complaint response and breach investigation", "Do NOT confirm the neighbor's patient status to the caller", "Neighbor (exposed patient) must be notified — not the caller", "Waiting room PHI exposure = process failure to fix", "Document complaint per HIPAA complaint log requirements"]
+  },
+
+  // ── BEHAVIORAL ───────────────────────────────────────────────
+  {
+    id: 23, category: 'behavioral', tags: ['behavioral'], roles: ['all','compliance','governance','privacy','security','manager'],
+    difficulty: 'medium', type: 'behavioral',
+    question: "Tell me about a time you identified a compliance gap or risk that leadership was resistant to addressing. How did you handle it?",
+    hint: "Use the STAR method. Show that you can escalate professionally, document your concerns, and build a business case.",
+    modelAnswer: `Strong answers should include: (1) Specific situation with real stakes — not a minor policy issue; (2) How you identified the gap through a risk assessment, audit, or incident; (3) How you built a business case — quantify the risk (potential OCR penalty, breach notification cost, reputational damage) rather than citing rules alone; (4) How you documented your recommendation in writing — this is critical for compliance officers; (5) How you escalated through the governance structure (Compliance Committee, Board audit committee if necessary); (6) The outcome — even if not immediately resolved, what process did you set in motion?
+
+Red flags in answers: "I just flagged it once and moved on," no documentation, no escalation path, or framing compliance purely as a rules exercise rather than risk management. Strong candidates show they understand that compliance officers must have the moral courage to escalate and document, and that written documentation protects both patients and the compliance professional.`,
+    keyPoints: ["STAR method with real stakes", "Build a quantified business case", "Document recommendations in writing", "Use governance structures — don't escalate straight to the CEO", "Show professional persistence without being obstructive"]
+  },
+  {
+    id: 24, category: 'behavioral', tags: ['behavioral'], roles: ['all','compliance','governance','privacy','manager'],
+    difficulty: 'medium', type: 'behavioral',
+    question: "How do you stay current with HIPAA regulations, HHS guidance, and healthcare privacy law changes? What sources do you rely on?",
+    hint: "Show a system, not just a list. Demonstrate that you actively apply new guidance — not just read it.",
+    modelAnswer: `Strong answers include a systematic approach: (1) Primary sources — OCR website (hhs.gov/ocr), Federal Register for proposed and final rules, ONC.gov for interoperability and information blocking guidance; (2) Professional organizations — AHIMA, IAPP Healthcare Community, HCCA (Health Care Compliance Association), HIMSS; (3) Industry alerts — law firm HIPAA update newsletters (Mintz, Hogan Lovells, Davis Wright Tremaine are known for good HIPAA coverage), OCR's own listserv; (4) Peer networks — HCCA LinkedIn groups, local compliance chapter meetings; (5) Applying knowledge — describe how when new guidance drops (e.g., the 2023 reproductive health privacy updates), you assess applicability, update internal policies, and brief relevant stakeholders.
+
+Red flags: "I Google it when I need to" or relying only on one source. Strong candidates show they distinguish between OCR enforcement updates (which reveal what OCR is prioritizing) vs. regulatory changes vs. judicial decisions that affect interpretation.`,
+    keyPoints: ["Primary sources: OCR, Federal Register, ONC", "Professional organizations: HCCA, AHIMA, IAPP", "Law firm newsletters for practical guidance", "System for converting new guidance into policy updates", "OCR enforcement settlements reveal enforcement priorities"]
+  },
+  {
+    id: 25, category: 'behavioral', tags: ['behavioral'], roles: ['all','compliance','governance','manager'],
+    difficulty: 'hard', type: 'behavioral',
+    question: "Describe a situation where you had to balance enabling a business or clinical initiative against a significant HIPAA or data governance risk. How did you find the right balance?",
+    hint: "Compliance officers who only say 'no' add no value. Show how you found a compliant path forward.",
+    modelAnswer: `The best compliance officers are business enablers, not just gatekeepers. Strong answers show: (1) A real tension — not a trivial compliance question; (2) That you understood the business or clinical VALUE being sought — you didn't dismiss it; (3) That you came to the table with alternatives, not just objections — "here's how we can achieve your goal compliantly"; (4) How you quantified the risk versus benefit to inform the decision; (5) How you documented your analysis and the final decision.
+
+Example structure: Clinical team wanted to share patient data with a pharma research partner without full de-identification. Instead of refusing, I proposed: using a Limited Data Set with a DUA, which preserved the analytic value they needed while removing direct identifiers. I worked with legal to draft the DUA, worked with IT to automate the de-identification step, and the project launched on schedule. This also created a reusable template for future research partnerships.
+
+Red flags: "I escalated to legal and let them decide" (abdicating your expertise), or "I blocked it entirely" with no discussion of alternatives.`,
+    keyPoints: ["Compliance officers are enablers, not just gatekeepers", "Understand the business/clinical VALUE being sought", "Come with compliant alternatives, not just objections", "Quantify risk vs. benefit for decision-makers", "Document the decision and rationale regardless of outcome"]
+  },
+
+  // ── ENFORCEMENT ──────────────────────────────────────────────
+  {
+    id: 26, category: 'enforcement', tags: ['enforcement','hipaa'], roles: ['all','compliance','privacy','manager'],
+    difficulty: 'hard', type: 'knowledge',
+    question: "OCR has just sent your organization a data request as part of a compliance review. Walk me through how you would manage the OCR investigation response process.",
+    hint: "Engage outside counsel with attorney-client privilege immediately. Coordinate a single response team. Respond timely and completely.",
+    modelAnswer: `Step 1 — Immediately Engage Outside Legal Counsel: OCR investigations can lead to enforcement actions. Outside counsel specializing in HIPAA can structure the response under attorney-client privilege, protecting your investigation findings from becoming additional evidence.
+
+Step 2 — Preserve Everything: Litigation hold on all relevant documents, communications, and systems. Do not delete or alter anything.
+
+Step 3 — Assemble Response Team: Privacy Officer, CISO, Legal (inside and outside), Executive Sponsor. Designate a single point of contact for all OCR communications — never have multiple people responding independently.
+
+Step 4 — Review the Request Carefully: OCR data requests specify exactly what they want. Provide what is requested — not more, not less. Over-producing can create additional issues.
+
+Step 5 — Conduct Internal Investigation First: Before responding, understand what happened, what your policies say, and what your documentation shows. Identify gaps between policy and practice — OCR will find them anyway; it's better to know first.
+
+Step 6 — Respond Timely and Completely: OCR sets response deadlines. Missing them is taken very seriously. Request extensions in writing if legitimately needed.
+
+Step 7 — Corrective Action Plan Preparation: If violations are found, prepare a proposed CAP proactively — showing OCR you have already begun remediation reduces penalty exposure.
+
+Step 8 — Resolution: Negotiate resolution agreement terms with OCR counsel if penalties are on the table. A strong showing of current compliance and remediation effort reduces financial exposure.`,
+    keyPoints: ["Outside counsel + attorney-client privilege immediately", "Litigation hold — preserve everything", "Single point of contact for all OCR communications", "Respond timely, completely, and nothing more than asked", "Proactive CAP preparation shows good faith"]
+  },
+  {
+    id: 27, category: 'governance', tags: ['governance','hipaa'], roles: ['all','governance','compliance','analyst'],
+    difficulty: 'medium', type: 'knowledge',
+    question: "What is a Data Use Agreement (DUA) under HIPAA, and when is it required? How does it differ from a BAA?",
+    hint: "DUA = Limited Data Set. BAA = full PHI with a Business Associate. They cover different data categories.",
+    modelAnswer: `A Data Use Agreement (DUA) is required when sharing a Limited Data Set (LDS) — health data from which direct identifiers have been removed but which may still contain dates, city/zip/state, and ages. The DUA specifies: permitted uses of the LDS, requirement to not identify or contact individuals, requirement to maintain security appropriate to the sensitivity, and to report any actual or suspected misuse.
+
+A BAA, by contrast, is required when a Business Associate receives, creates, maintains, or transmits full PHI. The PHI has not been de-identified.
+
+Key difference: An LDS with a DUA is a middle-ground category — more useful than fully de-identified data (retains dates, geography) but less risky than full PHI. It's commonly used for research, public health activities, and healthcare operations analytics. A BAA is needed when the data contains direct identifiers (names, SSNs, account numbers, etc.).
+
+You cannot substitute a DUA for a BAA when the data is full PHI. And you don't need a BAA when you've properly de-identified data (neither agreement is needed — it's no longer PHI). Know where your dataset falls on the spectrum.`,
+    keyPoints: ["DUA = Limited Data Set (indirect identifiers removed)", "BAA = full PHI with direct identifiers", "LDS retains dates and geographic data — more useful for analytics", "Cannot substitute DUA for BAA when full PHI is involved", "De-identified data needs neither agreement"]
+  }
+];
+
+// ================================================================
+// STATE
+// ================================================================
+const state = {
+  role: 'all',
+  category: 'all',
+  mode: 'practice',
+  questions: [],
+  filteredQuestions: [],
+  ratings: {},
+  attempted: new Set(),
+  greatCount: 0,
+  reviewCount: 0,
+  timers: {},
+  timerIntervals: {},
+  showingModel: new Set(),
+  showingHint: new Set(),
+  aiAnswers: {}
+};
+
+// ================================================================
+// FILTERING
+// ================================================================
+function applyFilters() {
+  let qs = ALL_QUESTIONS.filter(q => {
+    const roleMatch = state.role === 'all' || q.roles.includes(state.role);
+    const catMatch = state.category === 'all' || q.category === state.category;
+    return roleMatch && catMatch;
+  });
+  state.filteredQuestions = qs;
+  updateCounts();
+  renderQuestions();
+  updateProgress();
+}
+
+function updateCounts() {
+  const cats = ['hipaa','privacy','security','breach','ai','governance','scenario','behavioral','enforcement'];
+  const total = ALL_QUESTIONS.filter(q => state.role === 'all' || q.roles.includes(state.role)).length;
+  document.getElementById('cnt-all').textContent = total;
+  cats.forEach(cat => {
+    const el = document.getElementById('cnt-' + cat);
+    if (el) {
+      el.textContent = ALL_QUESTIONS.filter(q =>
+        q.category === cat && (state.role === 'all' || q.roles.includes(state.role))
+      ).length;
+    }
+  });
+}
+
+function setRole(role, el) {
+  state.role = role;
+  document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const names = { all: 'All Roles', governance: 'Data Governance', compliance: 'Compliance Officer', privacy: 'Privacy Officer', security: 'Security Analyst', analyst: 'Health Data Analyst', manager: 'Compliance Manager' };
+  document.getElementById('topbar-title').innerHTML = `Interview Prep &mdash; <span>${names[role] || role}</span>`;
+  applyFilters();
+}
+
+function setCategory(cat, el) {
+  state.category = cat;
+  document.querySelectorAll('.cat-btn').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  ['study','practice','timed'].forEach(m => {
+    const btn = document.getElementById('mode-' + m);
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  renderQuestions();
+}
+
+function shuffleQuestions() {
+  state.filteredQuestions = [...state.filteredQuestions].sort(() => Math.random() - 0.5);
+  renderQuestions();
+}
+
+function updateProgress() {
+  const total = state.filteredQuestions.length;
+  const done = state.attempted.size;
+  const pct = total > 0 ? (done / total) * 100 : 0;
+  const fill = document.getElementById('prog-fill');
+  if (fill) fill.style.width = pct + '%';
+  document.getElementById('s-attempted').textContent = state.attempted.size;
+  document.getElementById('s-great').textContent = state.greatCount;
+  document.getElementById('s-flagged').textContent = state.reviewCount;
+}
+
+// ================================================================
+// RENDER
+// ================================================================
+function getDiffPips(level) {
+  const map = { easy: 1, medium: 2, hard: 3 };
+  const filled = map[level] || 1;
+  let html = '';
+  for (let i = 0; i < 3; i++) {
+    html += `<div class="pip ${i < filled ? 'filled ' + level : 'empty'}"></div>`;
+  }
+  return html;
+}
+
+function getBadgeClass(tag) {
+  const map = { hipaa: 'badge-hipaa', privacy: 'badge-privacy', security: 'badge-security', ai: 'badge-ai', scenario: 'badge-scenario', governance: 'badge-governance', breach: 'badge-breach', enforcement: 'badge-enforcement', behavioral: 'badge-behavioral' };
+  return map[tag] || 'badge-hipaa';
+}
+
+function renderQuestions() {
+  const container = document.getElementById('main-content');
+  const qs = state.filteredQuestions;
+
+  if (qs.length === 0) {
+    container.innerHTML = `<div class="empty-state"><h3>No questions found</h3><p>Try selecting a different role or category.</p></div>`;
+    return;
+  }
+
+  let html = `
+    <div class="section-hd">
+      <h2>${getCategoryTitle(state.category)}</h2>
+      <div class="q-count">${qs.length} question${qs.length !== 1 ? 's' : ''}</div>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-pill active" onclick="filterDiff('all',this)">All Levels</div>
+      <div class="filter-pill" onclick="filterDiff('easy',this)">Easy</div>
+      <div class="filter-pill" onclick="filterDiff('medium',this)">Medium</div>
+      <div class="filter-pill" onclick="filterDiff('hard',this)">Hard</div>
+      <div class="filter-pill" onclick="filterDiff('scenario',this)">Scenarios Only</div>
+      <div class="filter-pill" onclick="filterDiff('ai',this)">AI Questions</div>
+    </div>
+  `;
+
+  qs.forEach((q, idx) => {
+    const isAnswered = state.attempted.has(q.id);
+    const rating = state.ratings[q.id];
+
+    html += `<div class="q-card" id="qcard-${q.id}">
+      <div class="q-header">
+        <div class="q-num">${String(idx + 1).padStart(2,'0')}</div>
+        <div class="q-meta">
+          <span class="q-badge ${getBadgeClass(q.category)}">${q.category.toUpperCase()}</span>
+          ${q.tags.includes('ai') && q.category !== 'ai' ? '<span class="q-badge badge-ai">AI</span>' : ''}
+          ${q.type === 'scenario' ? '<span class="q-badge badge-scenario">SCENARIO</span>' : ''}
+          ${q.type === 'behavioral' ? '<span class="q-badge badge-behavioral">BEHAVIORAL</span>' : ''}
+          <div class="diff-pip">${getDiffPips(q.difficulty)}</div>
+        </div>
+      </div>
+      <div class="q-body">
+        ${q.scenario ? `<div class="scenario-box"><strong>📋 Scenario:</strong><br>${q.scenario}</div>` : ''}
+        <div class="q-text">${q.question}</div>`;
+
+    if (state.mode !== 'study') {
+      html += `<textarea class="answer-area" id="ans-${q.id}" placeholder="Type your answer here... Think through it fully before checking the model answer."></textarea>
+        <div class="q-actions">
+          <button class="btn-eval" onclick="evaluateAnswer(${q.id})" id="eval-btn-${q.id}">
+            ✦ Get AI Feedback
+          </button>
+          <button class="btn-hint" onclick="toggleHint(${q.id})">💡 Hint</button>
+          <button class="btn-model" onclick="toggleModel(${q.id})">📖 Model Answer</button>
+          ${state.mode === 'timed' ? `<div class="timer-display" id="timer-${q.id}">2:00</div>` : ''}
+        </div>
+        <div class="feedback-panel fb-hint" id="hint-${q.id}">
+          <div class="fb-header">💡 Hint</div>
+          <div class="fb-body">${q.hint}</div>
+        </div>
+        <div class="feedback-panel fb-ai" id="ai-fb-${q.id}">
+          <div class="fb-header">✦ AI Feedback</div>
+          <div class="fb-score-bar"><div class="fb-score-fill" id="score-fill-${q.id}" style="width:0%;background:#b8860b"></div></div>
+          <div class="fb-body" id="ai-body-${q.id}"></div>
+        </div>
+        <div class="feedback-panel fb-model" id="model-${q.id}">
+          <div class="fb-header">📖 Model Answer</div>
+          <div class="fb-body">
+            <p>${q.modelAnswer.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>
+            <h4>Key Points to Cover</h4>
+            <ul>${q.keyPoints.map(kp => `<li>${kp}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+
+      if (isAnswered) {
+        html += `<div class="self-rate">
+          <div style="font-size:12px;color:var(--text3);padding:8px 0;align-self:center">Self-assessment:</div>
+          <button class="sr-btn poor ${rating === 'poor' ? 'selected' : ''}" onclick="rate(${q.id},'poor')">Needs Work</button>
+          <button class="sr-btn ok ${rating === 'ok' ? 'selected' : ''}" onclick="rate(${q.id},'ok')">Decent</button>
+          <button class="sr-btn great ${rating === 'great' ? 'selected' : ''}" onclick="rate(${q.id},'great')">Strong ✓</button>
+        </div>`;
+      }
+    } else {
+      // STUDY MODE — show model answer directly
+      html += `<div class="feedback-panel fb-model show">
+          <div class="fb-header">📖 Model Answer</div>
+          <div class="fb-body">
+            <p>${q.modelAnswer.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>
+            <h4>Key Points</h4>
+            <ul>${q.keyPoints.map(kp => `<li>${kp}</li>`).join('')}</ul>
+          </div>
+        </div>`;
+    }
+
+    html += `</div></div>`;
+  });
+
+  container.innerHTML = html;
+
+  if (state.mode === 'timed') {
+    qs.forEach(q => startTimer(q.id));
+  }
+}
+
+function getCategoryTitle(cat) {
+  const map = { all: 'All Questions', hipaa: 'HIPAA Core', privacy: 'Privacy Rule', security: 'Security Rule', breach: 'Breach & Incident Response', ai: 'AI & HIPAA Compliance', governance: 'Data Governance', scenario: 'Scenario-Based Questions', behavioral: 'Behavioral Questions', enforcement: 'Enforcement & Penalties' };
+  return map[cat] || cat;
+}
+
+function filterDiff(level, el) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+
+  let qs = ALL_QUESTIONS.filter(q => {
+    const roleMatch = state.role === 'all' || q.roles.includes(state.role);
+    const catMatch = state.category === 'all' || q.category === state.category;
+    return roleMatch && catMatch;
+  });
+
+  if (level === 'scenario') qs = qs.filter(q => q.type === 'scenario');
+  else if (level === 'ai') qs = qs.filter(q => q.tags.includes('ai'));
+  else if (level !== 'all') qs = qs.filter(q => q.difficulty === level);
+
+  state.filteredQuestions = qs;
+  renderQuestions();
+}
+
+// ================================================================
+// HINT / MODEL ANSWER TOGGLES
+// ================================================================
+function toggleHint(id) {
+  const el = document.getElementById('hint-' + id);
+  if (!el) return;
+  el.classList.toggle('show');
+}
+
+function toggleModel(id) {
+  const el = document.getElementById('model-' + id);
+  if (!el) return;
+  el.classList.toggle('show');
+  state.attempted.add(id);
+  reRenderSelfRate(id);
+  updateProgress();
+}
+
+function reRenderSelfRate(id) {
+  const card = document.getElementById('qcard-' + id);
+  if (!card) return;
+  const existing = card.querySelector('.self-rate');
+  if (existing) return;
+  const actions = card.querySelector('.q-actions');
+  if (!actions) return;
+  const rating = state.ratings[id];
+  const div = document.createElement('div');
+  div.className = 'self-rate';
+  div.innerHTML = `<div style="font-size:12px;color:var(--text3);padding:8px 0;align-self:center">Self-assessment:</div>
+    <button class="sr-btn poor ${rating === 'poor' ? 'selected' : ''}" onclick="rate(${id},'poor')">Needs Work</button>
+    <button class="sr-btn ok ${rating === 'ok' ? 'selected' : ''}" onclick="rate(${id},'ok')">Decent</button>
+    <button class="sr-btn great ${rating === 'great' ? 'selected' : ''}" onclick="rate(${id},'great')">Strong ✓</button>`;
+  actions.after(div);
+}
+
+// ================================================================
+// SELF RATING
+// ================================================================
+function rate(id, rating) {
+  const old = state.ratings[id];
+  if (old === 'great') state.greatCount = Math.max(0, state.greatCount - 1);
+  if (old === 'poor') state.reviewCount = Math.max(0, state.reviewCount - 1);
+  state.ratings[id] = rating;
+  if (rating === 'great') state.greatCount++;
+  if (rating === 'poor') state.reviewCount++;
+  const btns = document.querySelectorAll(`#qcard-${id} .sr-btn`);
+  btns.forEach(b => b.classList.remove('selected'));
+  const target = document.querySelector(`#qcard-${id} .sr-btn.${rating}`);
+  if (target) target.classList.add('selected');
+  updateProgress();
+}
+
+// ================================================================
+// TIMER
+// ================================================================
+function startTimer(id) {
+  let seconds = 120;
+  const display = document.getElementById('timer-' + id);
+  if (!display) return;
+  if (state.timerIntervals[id]) clearInterval(state.timerIntervals[id]);
+  state.timerIntervals[id] = setInterval(() => {
+    seconds--;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    if (display) {
+      display.textContent = `${m}:${String(s).padStart(2,'0')}`;
+      if (seconds <= 30) display.classList.add('warning');
+    }
+    if (seconds <= 0) {
+      clearInterval(state.timerIntervals[id]);
+      if (display) display.textContent = "Time's up";
+    }
+  }, 1000);
+}
+
+// ================================================================
+// AI FEEDBACK VIA ANTHROPIC API
+// ================================================================
+async function evaluateAnswer(qId) {
+  const textarea = document.getElementById('ans-' + qId);
+  const answer = textarea ? textarea.value.trim() : '';
+
+  if (!answer || answer.length < 20) {
+    alert('Please write a more complete answer before requesting feedback (at least a few sentences).');
+    return;
+  }
+
+  const btn = document.getElementById('eval-btn-' + qId);
+  const fbPanel = document.getElementById('ai-fb-' + qId);
+  const fbBody = document.getElementById('ai-body-' + qId);
+  const scoreFill = document.getElementById('score-fill-' + qId);
+
+  if (btn) { btn.disabled = true; btn.innerHTML = `Analyzing <span class="dots"><span></span><span></span><span></span></span>`; }
+  if (fbPanel) { fbPanel.classList.add('show'); }
+  if (fbBody) fbBody.innerHTML = `<div style="color:var(--gold2);display:flex;align-items:center;gap:8px">Evaluating your answer <span class="dots"><span></span><span></span><span></span></span></div>`;
+
+  const q = ALL_QUESTIONS.find(q => q.id === qId);
+
+  const prompt = `You are an expert healthcare compliance interview coach evaluating a candidate's answer for a healthcare data governance/compliance role.
+
+QUESTION: ${q.question}
+${q.scenario ? `SCENARIO CONTEXT: ${q.scenario}` : ''}
+
+MODEL ANSWER KEY POINTS:
+${q.keyPoints.map((kp, i) => `${i + 1}. ${kp}`).join('\n')}
+
+CANDIDATE'S ANSWER:
+${answer}
+
+Provide structured feedback in this exact format:
+
+SCORE: [0-100]
+
+STRENGTHS:
+- [2-3 specific things they got right]
+
+GAPS:
+- [2-3 specific things missing or incorrect]
+
+CRITICAL MISS:
+[The single most important thing they missed, if any. Write "None — comprehensive answer" if they covered everything well.]
+
+COACHING TIP:
+[One specific, actionable tip to strengthen their answer for an actual interview]
+
+Be direct, specific, and constructive. Evaluate against healthcare compliance standards. Keep total response under 300 words.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content?.map(b => b.text || '').join('') || '';
+
+    const scoreMatch = text.match(/SCORE:\s*(\d+)/);
+    const score = scoreMatch ? parseInt(scoreMatch[1]) : 60;
+
+    let color = score >= 80 ? '#2d5a3d' : score >= 60 ? '#b8860b' : '#8b1a1a';
+    if (scoreFill) { scoreFill.style.width = score + '%'; scoreFill.style.background = color; }
+
+    const formatted = text
+      .replace(/SCORE:\s*\d+\n?/, `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span style="font-size:28px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:${color}">${score}</span><span style="font-size:12px;color:var(--text3)">/ 100</span></div>`)
+      .replace(/STRENGTHS:/g, '<h4 style="color:var(--sage)">✓ Strengths</h4>')
+      .replace(/GAPS:/g, '<h4 style="color:var(--crimson)">△ Gaps</h4>')
+      .replace(/CRITICAL MISS:/g, '<h4 style="color:var(--crimson)">⚠ Critical Miss</h4>')
+      .replace(/COACHING TIP:/g, '<h4 style="color:var(--gold)">💡 Coaching Tip</h4>')
+      .replace(/^- (.+)$/gm, '<li>$1</li>')
+      .replace(/<li>/g, '<ul><li>').replace(/<\/li>\n<ul>/g, '</li>')
+      .replace(/\n/g, '<br>');
+
+    if (fbBody) fbBody.innerHTML = formatted;
+
+    state.attempted.add(qId);
+    reRenderSelfRate(qId);
+    updateProgress();
+
+  } catch (err) {
+    if (fbBody) fbBody.innerHTML = `<p style="color:var(--crimson)">Unable to connect to AI feedback service. Please review the model answer manually.</p>`;
+  }
+
+  if (btn) { btn.disabled = false; btn.innerHTML = '✦ Get AI Feedback'; }
+}
+
+// ================================================================
+// INIT
+// ================================================================
+applyFilters();
+</script>
+</body>
+</html>
